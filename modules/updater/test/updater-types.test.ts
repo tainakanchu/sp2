@@ -60,6 +60,8 @@ describe("Types of update()", () => {
     expectType<Equal<typeof r2, User>>();
     const r3 = update(user);
     expectType<Equal<typeof r3, User>>();
+    const r4 = update(user, { $restore: { name: "" } });
+    expectType<Equal<typeof r4, User>>();
     assert.strictEqual(r1.name.first, "John");
   });
 
