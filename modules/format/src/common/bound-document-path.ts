@@ -6,25 +6,25 @@ type DocumentPathSegment<K extends Attribute> = K extends string
   : `[${K}]`;
 
 export type BoundDocumentPathOfDepth1<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>
 > = `${K1}`;
 
 export type BoundDocumentPathOfDepth2<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>
 > = `${K1}${DocumentPathSegment<K2>}`;
 
 export type BoundDocumentPathOfDepth3<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>,
   K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>
 > = `${K1}${DocumentPathSegment<K2>}${DocumentPathSegment<K3>}`;
 
 export type BoundDocumentPathOfDepth4<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>,
   K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>,
@@ -35,7 +35,7 @@ export type BoundDocumentPathOfDepth4<
 > = `${K1}${DocumentPathSegment<K2>}${DocumentPathSegment<K3>}${DocumentPathSegment<K4>}`;
 
 export type BoundDocumentPathOfDepth5<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>,
   K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>,
@@ -50,7 +50,7 @@ export type BoundDocumentPathOfDepth5<
 > = `${K1}${DocumentPathSegment<K2>}${DocumentPathSegment<K3>}${DocumentPathSegment<K4>}${DocumentPathSegment<K5>}`;
 
 export type BoundDocumentPathOfDepth6<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>,
   K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>,
@@ -71,7 +71,7 @@ export type BoundDocumentPathOfDepth6<
 > = `${K1}${DocumentPathSegment<K2>}${DocumentPathSegment<K3>}${DocumentPathSegment<K4>}${DocumentPathSegment<K5>}${DocumentPathSegment<K6>}`;
 
 export type BoundDocumentPathOfDepth7<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>,
   K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>,
@@ -98,7 +98,7 @@ export type BoundDocumentPathOfDepth7<
 > = `${K1}${DocumentPathSegment<K2>}${DocumentPathSegment<K3>}${DocumentPathSegment<K4>}${DocumentPathSegment<K5>}${DocumentPathSegment<K6>}${DocumentPathSegment<K7>}`;
 
 export type BoundDocumentPathOfDepth8<
-  T extends Object,
+  T,
   K1 extends Extract<keyof T, Attribute>,
   K2 extends Extract<keyof Required<T>[K1], Attribute>,
   K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>,
