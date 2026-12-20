@@ -130,6 +130,65 @@ describe("Types of update()", () => {
   });
 });
 
+// When update/updateProp themselves are assigned to a function type (or passed
+// as a callback), any of their signatures can match, so the generic ones accept
+// any return type. These tests document that behaviour.
+// (This repository compiles with `strictFunctionTypes: false`; with it enabled,
+// the signatures with `UpdateOperationOrSetOperand`s are what make the
+// assignments of breaking or general operations below compile.)
+describe("Types of update() and updateProp() assigned to function types", () => {
+  type UpdateUser<R, OP> = (obj: User, ...ops: OP[]) => R;
+  type UpdateUserProp<R> = (
+    obj: User,
+    docPath: string,
+    op: GeneralUpdateOperation
+  ) => R;
+  function applyWith<R>(
+    fn: (obj: User, op: GeneralUpdateOperation) => R,
+    obj: User,
+    op: GeneralUpdateOperation
+  ): R {
+    return fn(obj, op);
+  }
+
+  it("accepts any return type for any operations", () => {
+    expectType<
+      Equal<
+        typeof update extends UpdateUser<number, GeneralUpdateOperation>
+          ? true
+          : false,
+        true
+      >
+    >();
+    expectType<
+      Equal<
+        typeof update extends UpdateUser<MongoUser, NonBreakingUpdateOperation>
+          ? true
+          : false,
+        true
+      >
+    >();
+    expectType<
+      Equal<
+        typeof updateProp extends UpdateUserProp<number> ? true : false,
+        true
+      >
+    >();
+    const f: UpdateUser<MongoUser, GeneralUpdateOperation> = update;
+    const g: UpdateUserProp<MongoUser> = updateProp;
+    const user: User = {
+      id: "u1",
+      name: { first: "Shin", last: "Doe" },
+      age: 32,
+    };
+    const r1 = applyWith<MongoUser>(update, user, { $rename: { id: "_id" } });
+    expectType<Equal<typeof r1, MongoUser>>();
+    assert.deepStrictEqual(r1, { _id: "u1", name: user.name, age: 32 });
+    assert.strictEqual(typeof f, "function");
+    assert.strictEqual(typeof g, "function");
+  });
+});
+
 describe("Types of updateProp()", () => {
   const user: User = {
     id: "u1",

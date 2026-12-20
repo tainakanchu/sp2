@@ -34,8 +34,12 @@ export interface UpdateFunction {
    * and `GeneralUpdateOperation`s whose operators are not known statically.
    * `Treturn` is not checked against the operations: it is the caller's assertion, scoped to the call.
    *
-   * This signature is selected only when type arguments are given (e.g. `update<State>(state, ...ops)`),
+   * In a call, this signature is selected only when type arguments are given (e.g. `update<State>(state, ...ops)`),
    * because the non-generic signature above accepts every call without them.
+   * Assigning `update` to a function type (or passing it as a callback) is different:
+   * any signature can match, so with this one any return type is accepted
+   * for any operations, as the signature with `NonBreakingUpdateOperationOrSetOperand`s
+   * already did for non-breaking operations.
    */
   <Treturn extends Object, Targ extends Object = Treturn>(
     obj: Targ,
@@ -73,7 +77,8 @@ export interface UpdatePropFunction {
   ): Object;
   /**
    * Typed return for any operation. See `UpdateFunction`.
-   * Selected only when type arguments are given.
+   * In a call, selected only when type arguments are given;
+   * assignment to a function type can match it without them.
    */
   <Treturn extends Object, Targ extends Object = Treturn>(
     obj: Targ,

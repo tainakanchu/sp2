@@ -215,6 +215,9 @@ With breaking operations (`$unset`, `$rename`) or `GeneralUpdateOperation`s whos
 In the latter case, the return type can be given as a type argument.
 It is not checked against the operations; it works like a type assertion scoped to the call.
 `obj` must be assignable to the first type argument, or to the second one when it is given.
+Without type arguments, a call returns `Object` as before.
+However, when `update` itself is assigned to a function type or passed as a callback,
+its generic signatures accept any return type, so such a function type is not checked against the operations either.
 
 ```ts
 import { GeneralUpdateOperation, update } from "sp2";
