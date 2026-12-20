@@ -29,6 +29,7 @@ type Equal<X, Y> = (<V>() => V extends X ? 1 : 2) extends <V>() => V extends Y
 
 function expectType<T extends true>(_?: T): void {}
 
+type MongoUser = { _id: string; name: { first: string; last: string } };
 type User = { id: string; name: { first: string; last: string }; age: number };
 
 function call<A extends any[], R>(fn: (...args: A) => R, ...args: A): R {
@@ -76,6 +77,16 @@ describe("Types of update()", () => {
     assert.deepStrictEqual(r1, { _id: "u1", name: user.name, age: 32 });
   });
 
+  it("does not infer the return type from the context", () => {
+    // @ts-expect-error Object is not assignable to User.
+    const r1: User = update(user, generalOperation);
+    // @ts-expect-error Object is not assignable to User.
+    const r2: User = update(user, renameOperation);
+    // @ts-expect-error Object is not assignable to User.
+    const r3: User = updateProp(user, "name", { $unset: { last: "" } });
+    assert(r1 && r2 && r3);
+  });
+
   it("returns the type argument with non-breaking operations", () => {
     const r1 = update<User>(user, setOperation);
     expectType<Equal<typeof r1, User>>();
@@ -83,6 +94,22 @@ describe("Types of update()", () => {
     expectType<Equal<typeof r2, { id: string }>>();
     // @ts-expect-error obj must be assignable to the type argument.
     update<User>({ id: "u1" }, setOperation);
+  });
+
+  it("returns the type argument with breaking or general operations", () => {
+    const r1 = update<User>(user, generalOperation);
+    expectType<Equal<typeof r1, User>>();
+    const r2 = update<User>(user, ...generalOperations);
+    expectType<Equal<typeof r2, User>>();
+    const r3 = update<User>(user, setOperation, ...anyOperations);
+    expectType<Equal<typeof r3, User>>();
+    const r4 = update<MongoUser, User>(user, renameOperation);
+    expectType<Equal<typeof r4, MongoUser>>();
+    // @ts-expect-error obj must be assignable to the type argument.
+    update<MongoUser>(user, renameOperation);
+    // @ts-expect-error obj must be assignable to the second type argument.
+    update<MongoUser, MongoUser>(user, generalOperation);
+    assert.deepStrictEqual(r4, { _id: "u1", name: user.name, age: 32 });
   });
 
   it("keeps the signature seen by type operators and higher-order functions", () => {
@@ -124,6 +151,17 @@ describe("Types of updateProp()", () => {
     expectType<Equal<typeof r1, Object>>();
     const r2 = updateProp(user, "name", generalOperation);
     expectType<Equal<typeof r2, Object>>();
+  });
+
+  it("returns the type argument with a breaking or general operation", () => {
+    const r1 = updateProp<User>(user, "name", generalOperation);
+    expectType<Equal<typeof r1, User>>();
+    const r2 = updateProp<{ id: string }, User>(user, "name", {
+      $unset: { last: "" },
+    });
+    expectType<Equal<typeof r2, { id: string }>>();
+    // @ts-expect-error obj must be assignable to the type argument.
+    updateProp<{ id: number }>(user, "name", generalOperation);
   });
 
   it("keeps the signature seen by type operators", () => {

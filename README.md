@@ -207,6 +207,31 @@ update(obj, operation1)
 update(obj, operation1, operation1, operation2, operation3, ...)
 ```
 
+### Return type (TypeScript)
+
+With non-breaking operations, the return type is the type of `obj`.
+With breaking operations (`$unset`, `$rename`) or `GeneralUpdateOperation`s whose operators are unknown at compile time, the return type is `Object`.
+
+In the latter case, the return type can be given as a type argument.
+It is not checked against the operations; it works like a type assertion scoped to the call.
+`obj` must be assignable to the first type argument, or to the second one when it is given.
+
+```ts
+import { GeneralUpdateOperation, update } from "sp2";
+
+type State = { count: number; name?: string };
+declare const state: State;
+declare const operations: GeneralUpdateOperation[];
+
+const newState = update<State>(state, ...operations); // State
+const renamed = update<{ title: string }, { name: string }>(
+  { name: "foo" },
+  { $rename: { name: "title" } }
+); // { title: string }
+```
+
+`updateProp()` accepts type arguments in the same way.
+
 ## updateProp(obj, docPath, ...operations)
 
 Update the property of the obj located at the given documentPath following the given operation.

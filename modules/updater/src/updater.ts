@@ -29,6 +29,18 @@ export interface UpdateFunction {
     ...uOps: NonBreakingUpdateOperationOrSetOperand[]
   ): Treturn;
   (obj: Object, ...uOps: UpdateOperationOrSetOperand[]): Object;
+  /**
+   * Typed return for any operations, including breaking ones (`$unset`, `$rename`)
+   * and `GeneralUpdateOperation`s whose operators are not known statically.
+   * `Treturn` is not checked against the operations: it is the caller's assertion, scoped to the call.
+   *
+   * This signature is selected only when type arguments are given (e.g. `update<State>(state, ...ops)`),
+   * because the non-generic signature above accepts every call without them.
+   */
+  <Treturn extends Object, Targ extends Object = Treturn>(
+    obj: Targ,
+    ...uOps: UpdateOperationOrSetOperand[]
+  ): Treturn;
 }
 
 /**
@@ -59,6 +71,15 @@ export interface UpdatePropFunction {
     docPath: DocumentPath,
     uOp: UpdateOperationOrSetOperand
   ): Object;
+  /**
+   * Typed return for any operation. See `UpdateFunction`.
+   * Selected only when type arguments are given.
+   */
+  <Treturn extends Object, Targ extends Object = Treturn>(
+    obj: Targ,
+    docPath: DocumentPath,
+    uOp: UpdateOperationOrSetOperand
+  ): Treturn;
 }
 
 /**
