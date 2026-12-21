@@ -1,10 +1,10 @@
-import { describe, it } from "vitest";
-
 /**
  * Compile-time tests of the types inferred by retrieve() and checkCondition().
- * They are checked by ts-node when mocha loads this file:
- * a regression fails the test run with a TypeScript error.
+ * They are checked by tsc (`pnpm type-check`; tsconfig.json includes test/):
+ * a regression fails the type check with a TypeScript error. Vitest, which
+ * strips the types, only runs the few runtime assertions.
  */
+import { describe, it } from "vitest";
 import { checkCondition, retrieve } from "../src/retriever";
 
 import assert from "assert";
