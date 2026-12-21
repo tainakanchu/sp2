@@ -20,7 +20,7 @@ Pick the packages and the bump (major / minor / patch) and describe the change f
 
 ## Publishing permissions
 
-- The `@phenylene` scope belongs to the npm org `phenylene`, which phenylene's packages also use (see phenylene's `docs/release.md`). Whoever publishes must be a member of that org with permission to create packages in the scope, and should use 2FA (npm asks for an OTP).
+- Publishing to the `@phenylene` scope requires the npm org `phenylene`, the same scope as phenylene's packages (phenylene's `docs/release.md` describes creating the org before the first publish). Whoever publishes must be a member of that org with permission to create packages in the scope, and should use 2FA (npm asks for an OTP).
 - All four packages are new on npm, so the first publish creates them. Scoped packages are published as restricted unless told otherwise; `publishConfig.access: "public"` in each `package.json` and `access: "public"` in `.changeset/config.json` make them public. After the first publish, grant the release team write access per package (`npm access grant read-write phenylene:<team> @phenylene/sp2`).
 - The `sp2` and `@sp2/*` packages on npm belong to the original project and are never published from this repository.
 
