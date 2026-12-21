@@ -15,7 +15,7 @@ pnpm changeset
 Pick the packages and the bump (major / minor / patch) and describe the change for users, in English: the text goes into each package's `CHANGELOG.md`. For a breaking change, say what changes and what users have to do. Because of the `fixed` group, one major bump makes every package major.
 
 - Changes to tests, documentation or CI only need no changeset.
-- CI (the `changeset` job, pull requests only) fails when a pull request changes a package's `src/**` (`changedFilePatterns`) without a changeset. Add `pnpm changeset add --empty` for a change that needs no release. Locally: `pnpm changeset status --since=origin/master --verbose`.
+- CI (the `changeset` job, pull requests only) fails when a pull request changes a package's `src/**` (`changedFilePatterns`) without a changeset. Add `pnpm changeset add --empty` for a change that needs no release. Locally: `pnpm changeset status --since=origin/phenylene-master --verbose`.
 - Dependency changes in `package.json` are not detected by CI; add a changeset yourself when they affect users.
 
 ## Publishing permissions
@@ -29,21 +29,21 @@ Pick the packages and the bump (major / minor / patch) and describe the change f
 ### 1. The version bump pull request
 
 ```bash
-git switch master && git pull
+git switch phenylene-master && git pull
 pnpm install --frozen-lockfile
 pnpm changeset status --verbose        # the versions to be published
 git switch -c release/<version>
 pnpm version-packages                  # changeset version + pnpm install --lockfile-only
 ```
 
-`changeset version` consumes `.changeset/*.md`, bumps `version` in each `package.json` and writes the `CHANGELOG.md` files (`workspace:^` dependencies stay as they are). Check that all four packages have the same version and read the changelogs, commit, and merge the pull request into `master`.
+`changeset version` consumes `.changeset/*.md`, bumps `version` in each `package.json` and writes the `CHANGELOG.md` files (`workspace:^` dependencies stay as they are). Check that all four packages have the same version and read the changelogs, commit, and merge the pull request into `phenylene-master`.
 
 ### 2. Publishing
 
-On `master`, after the merge:
+On `phenylene-master`, after the merge:
 
 ```bash
-git switch master && git pull
+git switch phenylene-master && git pull
 pnpm install --frozen-lockfile
 pnpm release                           # check:release → clean → turbo build --force → changeset publish
 ```
