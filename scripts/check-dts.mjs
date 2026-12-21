@@ -1,0 +1,105 @@
+// Type-checks the declaration files the packages publish (every `types`
+// entry of their package.json, built into lib/ by `pnpm build`) with
+// `skipLibCheck: false`, as a consumer without skipLibCheck compiles them.
+// Run `pnpm build` first (`pnpm check:dts` does).
+//
+// Only diagnostics in our own files fail the check. Those in third-party
+// declarations are counted and reported, since they cannot be fixed here.
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { publicPackages, root } from "./packages.mjs";
+
+const tsc = join(root, "node_modules", ".bin", "tsc");
+let failed = false;
+let checked = 0;
+for (const [pkgDir, pkg] of publicPackages()) {
+  const entries = new Set();
+  if (pkg.types) entries.add(pkg.types);
+  // Every `types` of "exports", through nested conditions (`import` /
+  // `require`); patterns (`./lib/*`) are skipped.
+  const visit = (value) => {
+    if (!value || typeof value !== "object") return;
+    for (const [condition, target] of Object.entries(value)) {
+      if (condition === "types" && typeof target === "string") {
+        if (!target.includes("*")) entries.add(target);
+      } else {
+        visit(target);
+      }
+    }
+  };
+  visit(pkg.exports);
+  const files = [];
+  for (const entry of entries) {
+    const file = join(pkgDir, entry);
+    const name = relative(root, file).split(sep).join("/");
+    if (existsSync(file)) {
+      files.push(file);
+    } else {
+      console.error(
+        `check:dts: ${name} (declared by ${pkg.name}) does not exist`
+      );
+      failed = true;
+    }
+  }
+  if (files.length === 0) continue;
+  // One program per package, resolved from the package directory (its own
+  // dependencies), without Node.js types: the declarations must not need
+  // them.
+  const result = spawnSync(
+    tsc,
+    [
+      "--ignoreConfig",
+      "--noEmit",
+      "--pretty",
+      "false",
+      "--skipLibCheck",
+      "false",
+      "--strict",
+      "--module",
+      "node16",
+      "--moduleResolution",
+      "node16",
+      "--target",
+      "ES2022",
+      "--lib",
+      "ES2022",
+      "--types",
+      "",
+      ...files,
+    ],
+    { cwd: pkgDir, encoding: "utf8" }
+  );
+  if (result.error) throw result.error;
+  // Diagnostics start at column 0; their continuation lines are indented.
+  const diagnostics = `${result.stdout}${result.stderr}`
+    .split(/\n(?=\S)/)
+    .filter((d) => d.trim() !== "");
+  const own = diagnostics.filter((d) => !/^[^(]*node_modules[\\/]/.test(d));
+  const external = diagnostics.length - own.length;
+  if (own.length > 0 || (result.status !== 0 && diagnostics.length === 0)) {
+    console.error(own.join("\n"));
+    console.error(`check:dts: ${pkg.name} failed`);
+    failed = true;
+  }
+  if (external > 0) {
+    const where = new Set(
+      diagnostics
+        .filter((d) => !own.includes(d))
+        .map((d) =>
+          d.slice(0, d.indexOf("(")).replace(/^.*node_modules[\\/]/, "")
+        )
+    );
+    console.warn(
+      `check:dts: ${pkg.name}: ${external} diagnostics in dependencies (${[
+        ...where,
+      ].join(", ")})`
+    );
+  }
+  checked += files.length;
+}
+if (!failed)
+  console.log(
+    `check:dts: ${checked} declaration entries of our own type-check`
+  );
+process.exit(failed ? 1 : 0);
