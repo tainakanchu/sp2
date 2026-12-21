@@ -3,22 +3,32 @@
   "globalDependencies": [
     "tsconfig.base.json",
     "vitest.shared.mts",
-    ".oxlintrc.json"
+    ".oxlintrc.json",
+    "scripts/build-package.mjs",
+    "scripts/packages.mjs"
   ],
   "tasks": {
     "build": {
-      "outputs": ["./lib/**"],
-      "dependsOn": ["^build"]
+      "outputs": [
+        "./lib/**"
+      ],
+      "dependsOn": [
+        "^build"
+      ]
     },
     "test": {
-      "dependsOn": ["build"]
+      "dependsOn": [
+        "build"
+      ]
     },
     "lint": {},
     "clean": {
       "cache": false
     },
     "type-check": {
-      "dependsOn": ["^build"]
+      "dependsOn": [
+        "^build"
+      ]
     },
     "lint:fix": {
       "cache": false
