@@ -67,12 +67,15 @@ jobs:
       # The packed tarballs: no sources or tests, every path the manifest
       # names is packed, and @arethetypeswrong/cli finds no type problems
       - run: pnpm check:pack
+      # The builds give the same results as the published sp2 1.6.4 on the
+      # recorded and generated inputs (test/differential/)
+      - run: pnpm check:differential
 
   exports-node20:
     # The published packages declare engines.node >=20, below what the test
     # toolchain runs on (Vitest 5 needs >=22.12): build with the development
     # version, then load both builds of every package on Node.js 20.
-    name: check:exports (Node 20)
+    name: check:exports and check:differential (Node 20)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -87,6 +90,7 @@ jobs:
         with:
           node-version: "20"
       - run: node -v && node scripts/check-exports.mjs
+      - run: node test/differential/differential.mjs
 
   test:
     runs-on: ubuntu-latest
