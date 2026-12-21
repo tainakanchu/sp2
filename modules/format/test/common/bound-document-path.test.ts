@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import { $path, getNestedValue } from "../../src/common/bound-document-path";
 
 import assert from "assert";

@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 
 import { $bind } from "@sp2/format";
 import { $update } from "../src/bound-updater";

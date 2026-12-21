@@ -1,5 +1,5 @@
 import assert from "assert";
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import { normalizeQueryCondition } from "../../src/retrieving/normalize-query-condition";
 
 describe("normalizeQueryCondition", () => {

@@ -2,11 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
-    "rootDir": ".",
-    "types": [
-      "node",
-      "mocha"
-    ]
+    "rootDir": "."
   },
   "include": [
     "src/**/*",

@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import {
   AndFindOperation,
   SimpleFindOperation,

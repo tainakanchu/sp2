@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import assert from "assert";
 import { createUpdateOperation } from "../../src/updating/create-update-operation";
 

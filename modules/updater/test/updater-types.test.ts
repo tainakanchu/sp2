@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 
 /**
  * Compile-time tests of the types inferred by update() and its family.

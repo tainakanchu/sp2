@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import { $op } from "../../src/updating/bound-create-update-operation";
 import { $path } from "../../src/common/bound-document-path";
 import assert from "assert";

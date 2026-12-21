@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import { Restorable } from "../../src/updating/update-operation";
 import assert from "assert";
 

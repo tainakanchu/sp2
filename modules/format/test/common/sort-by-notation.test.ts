@@ -3,7 +3,7 @@ import {
   sortByNotation,
 } from "../../src/common/sort-by-notation";
 
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import assert from "assert";
 
 describe("sortByNotation", () => {

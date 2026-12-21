@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import { $bind } from "../../src/updating/bind";
 import { $merge } from "../../src/updating/bound-merge-update-operations";
 import assert from "assert";

@@ -90,9 +90,6 @@
       ],
       "rules": {
         "typescript/no-explicit-any": "off"
-      },
-      "env": {
-        "mocha": true
       }
     }
   ]

@@ -1,4 +1,4 @@
-/* eslint-env mocha */
+import { describe, it } from "vitest";
 import { $bind } from "../../src/updating/bind";
 import assert from "assert";
 
