@@ -5,7 +5,8 @@
 // - `require` resolves to the CommonJS build (lib/) and `import` to the ES
 //   module build (lib/esm/), and `main` / `module` name the same files;
 // - both have the same export names, and each export the same kind;
-// - the `./lib/*` deep imports load the CommonJS build;
+// - `./lib` loads the same builds as the root, and the `./lib/*` deep
+//   imports load the CommonJS build;
 // - lib/esm has no relative import without a file extension;
 // - spot checks of behaviour give the same results in both builds;
 // - values made by one build of a package are understood by the other

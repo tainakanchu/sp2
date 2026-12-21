@@ -55,7 +55,8 @@ One difference is accepted: arrow functions are no longer compiled to ordinary f
 ### ES modules and CommonJS (phenylene's ADR-0018)
 
 - `scripts/build-package.mjs` runs `tsc` twice: CommonJS into `lib/` (`main`, `types`, the `require` condition) and ES modules into `lib/esm/` (`module`, the `import` condition) with a `{"type":"module"}` package.json. Relative imports carry `.js`.
-- `exports`: `.` with `import` / `require` / a last `default` (the CommonJS build), each with its own `types`; `./lib/*` and `./lib/*.js` (CommonJS deep imports); `./package.json`. `sideEffects: false`.
+- `exports`: `.` with `import` / `require` / a last `default` (the CommonJS build), each with its own `types`; `./lib` with the same targets as `.` (in 1.6.4 `require("@sp2/format/lib")` loaded `lib/index.js` as a directory); `./lib/*` and `./lib/*.js` (CommonJS deep imports, as before); `./package.json`. `sideEffects: false`.
+- `./lib/*` is a pattern, so it also reaches `lib/esm/*` and the internal modules (for example `lib/es5-semantics.js`). Those files are not public API; only the package root (and `./lib`, its alias) is.
 - sp2 has no module-level state (only constant tables; no symbols, registries or exported classes; `instanceof` only on `Date` and `RegExp`), so every package ships a compiled ES module build and none needs phenylene's "single instance" entries. If both builds are loaded in one process, only code is duplicated; `check:exports` checks that operations and paths made by either build of `@phenylene/sp2-format` are applied the same by either build of `@phenylene/sp2-updater`.
 - `fast-deep-equal` is CommonJS with `module.exports = fn`, so its default import is the same function in both builds.
 
