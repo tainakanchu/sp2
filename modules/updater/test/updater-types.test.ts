@@ -21,11 +21,10 @@ import assert from "assert";
 import { Person } from "./classes";
 
 // `true` only when X and Y are identical (`Object`, `object` and `{}` are distinguished).
-type Equal<X, Y> = (<V>() => V extends X ? 1 : 2) extends <V>() => V extends Y
-  ? 1
-  : 2
-  ? true
-  : false;
+type Equal<X, Y> =
+  (<V>() => V extends X ? 1 : 2) extends <V>() => V extends Y ? 1 : 2
+    ? true
+    : false;
 
 function expectType<T extends true>(_?: T): void {}
 

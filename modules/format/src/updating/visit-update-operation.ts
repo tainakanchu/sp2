@@ -10,9 +10,9 @@ import { normalizeUpdateOperation } from "./normalize-update-operation";
 import { objectWith } from "../common/es5-semantics";
 
 export type UpdateOperationVisitor = {
-  [OP in UpdateOperator]?: ((
+  [OP in UpdateOperator]?: (
     operand: RegularUpdateOperand<OP>
-  ) => RegularUpdateOperand<OP>)
+  ) => RegularUpdateOperand<OP>;
 } & {
   operation?: <OP extends UpdateOperator>(
     operand: RegularUpdateOperand<OP>,

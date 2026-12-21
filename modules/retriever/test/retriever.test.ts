@@ -51,14 +51,14 @@ describe("retrieve() can retrieve objects", () => {
 
   describe("using $regex operator", () => {
     it("with $options operator", () => {
-      const objs = ["John", "Mark", "Mary"].map(name => ({ name }));
+      const objs = ["John", "Mark", "Mary"].map((name) => ({ name }));
       const retrieved = retrieve(objs, {
         name: { $regex: "[jy]", $options: "i" },
       });
       assert.deepStrictEqual(retrieved, [{ name: "John" }, { name: "Mary" }]);
     });
     it("with a RegExp instance", () => {
-      const objs = ["John", "Mark", "Mary"].map(name => ({ name }));
+      const objs = ["John", "Mark", "Mary"].map((name) => ({ name }));
       const retrieved = retrieve(objs, {
         name: { $regex: /[jy]/i },
       });
@@ -107,7 +107,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can retrieve objects with a value different from an operand", () => {
       const operation = { tag: { $ne: "red" } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["paper", "postcard"]);
     });
   });
@@ -116,7 +116,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items greater than condition", () => {
       const operation = { dim_cm: { $gt: 21 } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["planner"]);
     });
   });
@@ -125,7 +125,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items greater than or equal condition", () => {
       const operation = { dim_cm: { $gte: 21 } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["notebook", "planner"]);
     });
   });
@@ -134,7 +134,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items less than condition", () => {
       const operation = { dim_cm: { $lt: 14 } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["postcard"]);
     });
   });
@@ -143,7 +143,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items less than or equal condition", () => {
       const operation = { dim_cm: { $lte: 14 } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["journal", "paper", "postcard"]);
     });
   });
@@ -152,7 +152,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items in condition", () => {
       const operation = { dim_cm: { $in: [10, 30] } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["planner", "postcard"]);
     });
   });
@@ -161,7 +161,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items not in condition", () => {
       const operation = { dim_cm: { $nin: [10, 30] } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["journal", "notebook", "paper"]);
     });
   });
@@ -170,7 +170,7 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items which does not match the given condition", () => {
       const operation = { dim_cm: { $not: { $eq: 14 } } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["notebook", "planner", "postcard"]);
     });
   });
@@ -179,14 +179,14 @@ describe("retrieve() can retrieve objects", () => {
     it("can find items which contains non-null value of the given key", () => {
       const operation = { notebookOnly: { $exists: true } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, ["notebook"]);
     });
 
     it("can find items which contains null value of the given key when { $exist: false } is given", () => {
       const operation = { notebookOnly: { $exists: false } };
       const retrieved = retrieve(data, operation);
-      const items = retrieved.map(f => f.item);
+      const items = retrieved.map((f) => f.item);
       assert.deepStrictEqual(items, [
         "journal",
         "paper",
@@ -277,10 +277,16 @@ describe("retrieve() can retrieve objects", () => {
           ],
         },
         {
-          results: [{ product: "abc", score: 8 }, { product: "xyz", score: 7 }],
+          results: [
+            { product: "abc", score: 8 },
+            { product: "xyz", score: 7 },
+          ],
         },
         {
-          results: [{ product: "abc", score: 7 }, { product: "xyz", score: 8 }],
+          results: [
+            { product: "abc", score: 7 },
+            { product: "xyz", score: 8 },
+          ],
         },
       ];
       const operation = {
@@ -289,7 +295,10 @@ describe("retrieve() can retrieve objects", () => {
       const retrieved = retrieve(surveys, operation);
       assert.deepStrictEqual(retrieved, [
         {
-          results: [{ product: "abc", score: 7 }, { product: "xyz", score: 8 }],
+          results: [
+            { product: "abc", score: 7 },
+            { product: "xyz", score: 8 },
+          ],
         },
       ]);
     });
@@ -413,14 +422,14 @@ describe("retrieve() can retrieve objects", () => {
           tags: { $eq: ["red", "blank"] },
         };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["notebook"]);
       });
 
       it("can find items when the array field contains at least one element", () => {
         const operation = { tags: { $eq: "red" } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, [
           "journal",
           "notebook",
@@ -434,7 +443,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field does not contain any element", () => {
         const operation = { tags: { $ne: "red" } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["postcard"]);
       });
     });
@@ -443,7 +452,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field contains at least one element", () => {
         const operation = { dim_cm: { $gt: 21 } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["planner"]);
       });
     });
@@ -452,7 +461,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field contains at least one element", () => {
         const operation = { dim_cm: { $gte: 21 } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, [
           "journal",
           "notebook",
@@ -466,7 +475,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field contains at least one element", () => {
         const operation = { dim_cm: { $lt: 14 } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["postcard"]);
       });
     });
@@ -475,7 +484,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field contains at least one element", () => {
         const operation = { dim_cm: { $lte: 14 } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, [
           "journal",
           "notebook",
@@ -489,7 +498,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field contains at least one element", () => {
         const operation = { tags: { $in: ["red"] } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, [
           "journal",
           "notebook",
@@ -503,7 +512,7 @@ describe("retrieve() can retrieve objects", () => {
           tags: { $in: [["blank", "red"]] },
         };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["journal", "planner"]);
       });
 
@@ -512,7 +521,7 @@ describe("retrieve() can retrieve objects", () => {
           tags: { $in: [["blank", "red"], "blue"] },
         };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["journal", "planner", "postcard"]);
       });
 
@@ -527,7 +536,7 @@ describe("retrieve() can retrieve objects", () => {
       it("can find items when the array field does not contain any element", () => {
         const operation = { tags: { $nin: ["red"] } };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["postcard"]);
       });
 
@@ -536,7 +545,7 @@ describe("retrieve() can retrieve objects", () => {
           tags: { $nin: [["blank", "red"]] },
         };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["notebook", "paper", "postcard"]);
       });
 
@@ -545,7 +554,7 @@ describe("retrieve() can retrieve objects", () => {
           tags: { $nin: [["blank", "red"], "blue"] },
         };
         const retrieved = retrieve(data, operation);
-        const items = retrieved.map(f => f.item);
+        const items = retrieved.map((f) => f.item);
         assert.deepStrictEqual(items, ["notebook", "paper"]);
       });
 
@@ -558,7 +567,7 @@ describe("retrieve() can retrieve objects", () => {
   });
 
   it("using $and operator", () => {
-    const objs = ["John", "Mark", "Mary"].map(name => ({ name }));
+    const objs = ["John", "Mark", "Mary"].map((name) => ({ name }));
     const retrieved = retrieve(objs, {
       $and: [
         { name: { $regex: "[jy]", $options: "i" } },
@@ -569,7 +578,7 @@ describe("retrieve() can retrieve objects", () => {
   });
 
   it("using $nor operator", () => {
-    const objs = ["John", "Mark", "Mary"].map(name => ({ name }));
+    const objs = ["John", "Mark", "Mary"].map((name) => ({ name }));
     const retrieved = retrieve(objs, {
       $nor: [
         { name: { $regex: "[jy]", $options: "i" } },
@@ -580,7 +589,7 @@ describe("retrieve() can retrieve objects", () => {
   });
 
   it("using $or operator", () => {
-    const objs = ["John", "Mark", "Mary"].map(name => ({ name }));
+    const objs = ["John", "Mark", "Mary"].map((name) => ({ name }));
     const retrieved = retrieve(objs, {
       $or: [
         { name: { $regex: "[jy]", $options: "i" } },

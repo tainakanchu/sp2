@@ -129,7 +129,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
 
   <
     K1 extends Extract<keyof T, Attribute>,
-    K2 extends Extract<keyof Required<T>[K1], Attribute>
+    K2 extends Extract<keyof Required<T>[K1], Attribute>,
   >(
     docPath: BoundDocumentPathOfDepth2<T, K1, K2>,
     value: ValueOf<OP, Required<T>[K1][K2]>
@@ -138,7 +138,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
   <
     K1 extends Extract<keyof T, Attribute>,
     K2 extends Extract<keyof Required<T>[K1], Attribute>,
-    K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>
+    K3 extends Extract<keyof Required<Required<T>[K1]>[K2], Attribute>,
   >(
     docPath: BoundDocumentPathOfDepth3<T, K1, K2, K3>,
     value: ValueOf<OP, Required<Required<T>[K1]>[K2][K3]>
@@ -151,7 +151,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
     K4 extends Extract<
       keyof Required<Required<Required<T>[K1]>[K2]>[K3],
       Attribute
-    >
+    >,
   >(
     docPath: BoundDocumentPathOfDepth4<T, K1, K2, K3, K4>,
     value: ValueOf<OP, Required<Required<Required<T>[K1]>[K2]>[K3][K4]>
@@ -168,7 +168,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
     K5 extends Extract<
       keyof Required<Required<Required<Required<T>[K1]>[K2]>[K3]>[K4],
       Attribute
-    >
+    >,
   >(
     docPath: BoundDocumentPathOfDepth5<T, K1, K2, K3, K4, K5>,
     value: ValueOf<
@@ -194,7 +194,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
         Required<Required<Required<Required<T>[K1]>[K2]>[K3]>[K4]
       >[K5],
       Attribute
-    >
+    >,
   >(
     docPath: BoundDocumentPathOfDepth6<T, K1, K2, K3, K4, K5, K6>,
     value: ValueOf<
@@ -228,7 +228,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
         Required<Required<Required<Required<Required<T>[K1]>[K2]>[K3]>[K4]>[K5]
       >[K6],
       Attribute
-    >
+    >,
   >(
     docPath: BoundDocumentPathOfDepth7<T, K1, K2, K3, K4, K5, K6, K7>,
     value: ValueOf<
@@ -272,7 +272,7 @@ export interface UpdateOperationCreator<OP extends UpdateOperator, T> {
         >[K6]
       >[K7],
       Attribute
-    >
+    >,
   >(
     docPath: BoundDocumentPathOfDepth8<T, K1, K2, K3, K4, K5, K6, K7, K8>,
     value: ValueOf<

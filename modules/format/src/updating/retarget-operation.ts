@@ -35,7 +35,7 @@ export function retargetOperation(
   Object.entries(operation).forEach(
     <OP extends UpdateOperator>([operator, operand]: [
       OP,
-      UpdateOperand<OP>
+      UpdateOperand<OP>,
     ]) => {
       const newOperand: UpdateOperand<OP> = {};
       Object.entries(operand).forEach(([originalDocPath, value]) => {

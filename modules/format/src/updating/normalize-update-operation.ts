@@ -34,7 +34,7 @@ function normalizeAddToSetOperand(
   $addToSet: UpdateOperand<"$addToSet">
 ): RegularUpdateOperand<"$addToSet"> {
   const modified: RegularUpdateOperand<"$addToSet"> = {};
-  Object.keys($addToSet).forEach(docPath => {
+  Object.keys($addToSet).forEach((docPath) => {
     let modifier = $addToSet[docPath];
 
     // Is type of newVal PushModifier or just the value?
@@ -50,7 +50,7 @@ function normalizePushOperand(
   $push: UpdateOperand<"$push">
 ): RegularUpdateOperand<"$push"> {
   const modified: RegularUpdateOperand<"$push"> = {};
-  Object.keys($push).forEach(docPath => {
+  Object.keys($push).forEach((docPath) => {
     let modifier = $push[docPath];
 
     // Is type of newVal PushModifier or just the value?

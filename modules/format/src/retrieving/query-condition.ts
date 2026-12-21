@@ -72,7 +72,8 @@ export interface WholeBitwiseQueryCondition {
 //export interface WholeCommentQueryCondition {}
 
 export interface WholeQueryCondition
-  extends WholeComparisonQueryCondition,
+  extends
+    WholeComparisonQueryCondition,
     WholeLogicalQueryCondition,
     WholeElementQueryCondition,
     WholeEvaluationQueryCondition,

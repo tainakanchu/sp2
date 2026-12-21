@@ -41,10 +41,7 @@ export function isOrFindOperation(val: FindOperation): val is OrFindOperation {
  * Operation to find values in large JSON.
  */
 export type FindOperation =
-  | SimpleFindOperation
-  | AndFindOperation
-  | NorFindOperation
-  | OrFindOperation;
+  SimpleFindOperation | AndFindOperation | NorFindOperation | OrFindOperation;
 
 /**
  * FindOperation or QueryCondition or EqCondition.
@@ -57,9 +54,7 @@ export type FindOperation =
  * https://docs.mongodb.com/manual/reference/operator/query/elemMatch/
  */
 export type ComplexFindOperation =
-  | SimpleFindOperation
-  | QueryCondition
-  | EqCondition;
+  SimpleFindOperation | QueryCondition | EqCondition;
 
 export function complexFindOperationIsSimpleFindOperation(
   val: ComplexFindOperation

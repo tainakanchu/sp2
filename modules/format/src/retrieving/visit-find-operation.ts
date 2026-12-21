@@ -24,19 +24,19 @@ export function visitFindOperation<T extends FindOperation>(
 ): T {
   if (isAndFindOperation(where)) {
     return {
-      $and: where.$and.map(subWhere => visitFindOperation(subWhere, visitor)),
+      $and: where.$and.map((subWhere) => visitFindOperation(subWhere, visitor)),
     } as T;
   }
 
   if (isNorFindOperation(where)) {
     return {
-      $nor: where.$nor.map(subWhere => visitFindOperation(subWhere, visitor)),
+      $nor: where.$nor.map((subWhere) => visitFindOperation(subWhere, visitor)),
     } as T;
   }
 
   if (isOrFindOperation(where)) {
     return {
-      $or: where.$or.map(subWhere => visitFindOperation(subWhere, visitor)),
+      $or: where.$or.map((subWhere) => visitFindOperation(subWhere, visitor)),
     } as T;
   }
   // @ts-expect-error `where` is SimpleFindOperation

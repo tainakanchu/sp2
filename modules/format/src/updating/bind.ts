@@ -8,19 +8,16 @@ import { mergeUpdateOperations } from "./merge-update-operations";
 import { retargetOperation } from "./retarget-operation";
 import { updateOpearationCreator } from "./bound-create-update-operation";
 
-const updateOperationCreatorAndDocumentPathCreatorAndRetargetFunctionAndMergeFunction = Object.assign(
-  {},
-  updateOpearationCreator,
-  {
+const updateOperationCreatorAndDocumentPathCreatorAndRetargetFunctionAndMergeFunction =
+  Object.assign({}, updateOpearationCreator, {
     $docPath: createDocumentPath,
     $merge: mergeUpdateOperations,
     $path: createDocumentPath,
     $retarget: retargetOperation,
-  }
-);
+  });
 
 export function $bind<T>(): {
-  [OP in UpdateOperator]: UpdateOperationCreator<OP, T>
+  [OP in UpdateOperator]: UpdateOperationCreator<OP, T>;
 } & {
   $docPath: BoundDocumentPathCreator<T>;
   $merge: BoundMergeOperations<T>;

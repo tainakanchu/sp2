@@ -258,7 +258,10 @@ class Updater {
       operand,
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath) || 0;
-        return Object.assign(objectWith(docPath, currentVal + value), valuesToSet);
+        return Object.assign(
+          objectWith(docPath, currentVal + value),
+          valuesToSet
+        );
       },
       {}
     );
@@ -327,7 +330,10 @@ class Updater {
       operand,
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath) || 0;
-        return Object.assign(objectWith(docPath, currentVal * value), valuesToSet);
+        return Object.assign(
+          objectWith(docPath, currentVal * value),
+          valuesToSet
+        );
       },
       {}
     );
@@ -351,7 +357,10 @@ class Updater {
         const newArr = value.$each.filter(
           (element: any) => !arr.some((arrEl: any) => deepEqual(arrEl, element))
         );
-        return Object.assign(objectWith(docPath, arr.concat(newArr)), valuesToSet);
+        return Object.assign(
+          objectWith(docPath, arr.concat(newArr)),
+          valuesToSet
+        );
       },
       {}
     );
@@ -450,7 +459,7 @@ class Updater {
           appendArrayLike<any>([position, 0], modifier.$each) as [
             number,
             number,
-            ...any[]
+            ...any[],
           ]
         );
         if (modifier.$sort != null) {
@@ -509,13 +518,22 @@ class Updater {
       (valuesToSet, docPath, bit) => {
         const currentNum = getNestedValue(obj, docPath) || 0;
         if (bit.and != null) {
-          return Object.assign(objectWith(docPath, currentNum & bit.and), valuesToSet);
+          return Object.assign(
+            objectWith(docPath, currentNum & bit.and),
+            valuesToSet
+          );
         }
         if (bit.or != null) {
-          return Object.assign(objectWith(docPath, currentNum | bit.or), valuesToSet);
+          return Object.assign(
+            objectWith(docPath, currentNum | bit.or),
+            valuesToSet
+          );
         }
         if (bit.xor != null) {
-          return Object.assign(objectWith(docPath, currentNum ^ bit.xor), valuesToSet);
+          return Object.assign(
+            objectWith(docPath, currentNum ^ bit.xor),
+            valuesToSet
+          );
         }
         return valuesToSet;
       },

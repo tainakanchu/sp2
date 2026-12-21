@@ -31,15 +31,15 @@ describe("visitUpdateOperation", () => {
         $unset: { unnecessaryProp: "" },
       };
       visitUpdateOperation(updateOperation, {
-        $set: operand => {
+        $set: (operand) => {
           visitedCount++;
           return operand;
         },
-        $push: operand => {
+        $push: (operand) => {
           visitedCount++;
           return operand;
         },
-        $unset: operand => {
+        $unset: (operand) => {
           visitedCount++;
           return operand;
         },

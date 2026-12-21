@@ -75,8 +75,7 @@ export type RegularUpdateOperation<OP extends UpdateOperator> = Pick<
  */
 export type NonBreakingUpdateOperation = Partial<
   Pick<UpdateOperationMap, NonBreakingOperator>
-> &
-  { [OP in BreakingOperator]?: never };
+> & { [OP in BreakingOperator]?: never };
 
 /**
  * `NonBreakingRegularUpdateOperation` is subtype of `GeneralRegularUpdateOperation` consisting of `NonBreakingOperator`s.
@@ -87,8 +86,7 @@ export type NonBreakingUpdateOperation = Partial<
  */
 export type NonBreakingRegularUpdateOperation = Partial<
   Pick<RegularUpdateOperationMap, NonBreakingOperator>
-> &
-  { [OP in BreakingOperator]?: never };
+> & { [OP in BreakingOperator]?: never };
 
 /**
  * `$set`, `$inc`, `$push`, `$unset` and other string types expressing type of operation.
@@ -159,7 +157,7 @@ type RegularUpdateValueMap = {
   $currentDate: true | { $type: "timestamp" | "date" };
   $bit: { and?: number; or?: number; xor?: number };
   $unset: "";
-  $restore: "" | ({ new (plain: Object): Object }); // strictFunctionTypes should be false.
+  $restore: "" | { new (plain: Object): Object }; // strictFunctionTypes should be false.
   $rename: string;
   $append: Object;
 };
@@ -171,9 +169,8 @@ export type RegularPushUpdateValue<T> = {
   $position?: number;
 };
 
-export type RegularUpdateValue<
-  OP extends UpdateOperator
-> = RegularUpdateValueMap[OP];
+export type RegularUpdateValue<OP extends UpdateOperator> =
+  RegularUpdateValueMap[OP];
 
 /**
  * Extended definition of the items in UpdateOperation for library users to write.
@@ -185,7 +182,7 @@ type BroaderUpdateValueMap = {
   $push: any;
   $currentDate: true | { $type: string };
   $unset: string;
-  $restore: string | ({ new (plain: Object): Object });
+  $restore: string | { new (plain: Object): Object };
 };
 
 /**
@@ -194,11 +191,10 @@ type BroaderUpdateValueMap = {
  * UpdateOperandItemValue<"$set"> is `any`
  * UpdateOperandItemValue<"$inc"> is `number`
  */
-export type UpdateValue<
-  OP extends UpdateOperator
-> = OP extends keyof BroaderUpdateValueMap
-  ? BroaderUpdateValueMap[OP] | RegularUpdateValueMap[OP]
-  : RegularUpdateValueMap[OP];
+export type UpdateValue<OP extends UpdateOperator> =
+  OP extends keyof BroaderUpdateValueMap
+    ? BroaderUpdateValueMap[OP] | RegularUpdateValueMap[OP]
+    : RegularUpdateValueMap[OP];
 
 /**
  * Object containing whole the operator and regular operands.
@@ -210,7 +206,7 @@ export type UpdateValue<
  * }
  */
 type RegularUpdateOperationMap = {
-  [K in keyof RegularUpdateValueMap]: RegularUpdateOperand<K>
+  [K in keyof RegularUpdateValueMap]: RegularUpdateOperand<K>;
 };
 
 /**
@@ -223,7 +219,7 @@ type RegularUpdateOperationMap = {
  * }
  */
 type UpdateOperationMap = {
-  [K in keyof RegularUpdateValueMap]: UpdateOperand<K>
+  [K in keyof RegularUpdateValueMap]: UpdateOperand<K>;
 };
 
 /**
@@ -293,20 +289,17 @@ Object.freeze(allUpdateOperatorMap);
  * Use allUpdateOperators.slice() for modification.
  */
 // @ts-expect-error Object.keys().
-export const allUpdateOperators: UpdateOperator[] = Object.keys(
-  allUpdateOperatorMap
-);
+export const allUpdateOperators: UpdateOperator[] =
+  Object.keys(allUpdateOperatorMap);
 
 export type NonBreakingUpdateOperationOrSetOperand =
-  | NonBreakingUpdateOperation
-  | UpdateOperand<"$set">;
+  NonBreakingUpdateOperation | UpdateOperand<"$set">;
 
 export type UpdateOperationOrSetOperand =
-  | GeneralUpdateOperation
-  | UpdateOperand<"$set">;
+  GeneralUpdateOperation | UpdateOperand<"$set">;
 
 type NonFunctionPropNames<T> = {
-  [K in keyof T]: T[K] extends Function ? never : K
+  [K in keyof T]: T[K] extends Function ? never : K;
 }[keyof T];
 
 type NonFunctionProps<T> = Pick<T, NonFunctionPropNames<T>>;

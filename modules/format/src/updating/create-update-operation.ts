@@ -34,12 +34,15 @@ export function createUpdateOperation<OP extends UpdateOperator>(
   }
   return objectWith(
     operator,
-    params.reduce((acc, pair) => {
-      const docPath = pair[0];
-      const value = pair[1];
-      acc[docPath] = value;
-      return acc;
-    }, <UpdateOperand<OP>>{})
+    params.reduce(
+      (acc, pair) => {
+        const docPath = pair[0];
+        const value = pair[1];
+        acc[docPath] = value;
+        return acc;
+      },
+      <UpdateOperand<OP>>{}
+    )
   );
 }
 

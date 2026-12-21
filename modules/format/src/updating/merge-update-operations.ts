@@ -194,7 +194,7 @@ function overwriteOperand<
   OP extends Exclude<
     UpdateOperator,
     "$push" | "$addToSet" | "$inc" | "$mul" | "$min" | "$max"
-  >
+  >,
 >(
   operand1: RegularUpdateOperand<OP>,
   operand2: RegularUpdateOperand<OP>
@@ -210,10 +210,7 @@ function mergeArrayOperand<OP extends "$push" | "$addToSet">(
 
   Object.entries(arrayOperand2).forEach(([k, v]) => {
     if (k in ret) {
-      const $each = appendArrayLike(
-        appendArrayLike([], ret[k].$each),
-        v.$each
-      );
+      const $each = appendArrayLike(appendArrayLike([], ret[k].$each), v.$each);
       ret[k] = Object.assign({}, ret[k], { $each });
     } else {
       ret[k] = v;

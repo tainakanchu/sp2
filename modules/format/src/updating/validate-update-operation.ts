@@ -28,10 +28,10 @@ export function validateUpdateOperation(
     normalizedOperation
   )
     .filter(isNotUndefined)
-    .map(operand => Object.keys(operand))
+    .map((operand) => Object.keys(operand))
     .reduce(
       (acc, paths) => {
-        paths.forEach(path => {
+        paths.forEach((path) => {
           if (acc[path] != null) {
             errors.push(
               new Error(
@@ -45,7 +45,7 @@ export function validateUpdateOperation(
       },
       {} as { [path: string]: DocumentPath }
     );
-  Object.keys(docPaths).forEach(path => {
+  Object.keys(docPaths).forEach((path) => {
     const attributes = parseDocumentPath(path);
     for (let i = 1; i <= attributes.length - 1; i++) {
       const partialPath = createDocumentPath(...attributes.slice(0, i));

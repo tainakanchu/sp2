@@ -44,9 +44,8 @@ function convertElemMatchOperand(
     queryCondition: (queryCondition: QueryCondition) => {
       const elemMatchOperand = queryCondition.$elemMatch;
       if (!elemMatchOperand) return queryCondition;
-      const convertedOperand = convertComplexFindOperationToMongoFormat(
-        elemMatchOperand
-      );
+      const convertedOperand =
+        convertComplexFindOperationToMongoFormat(elemMatchOperand);
       return Object.assign({}, queryCondition, {
         $elemMatch: convertedOperand,
       });

@@ -15,7 +15,10 @@ describe("getBSONTypeString", () => {
     assert.equal(getBSONTypeString("foo.bar"), "string");
     assert.equal(getBSONTypeString(false), "bool");
     assert.equal(getBSONTypeString(undefined), "undefined");
-    assert.equal(getBSONTypeString(() => {}), "javascript");
+    assert.equal(
+      getBSONTypeString(() => {}),
+      "javascript"
+    );
     assert.equal(getBSONTypeString(null), "null");
     assert.equal(getBSONTypeString(/[a-z]/g), "regex");
     assert.equal(getBSONTypeString(new Date()), "date");
@@ -31,7 +34,10 @@ describe("getBSONTypeNumber", () => {
     assert.equal(getBSONTypeNumber("foo.bar"), 2);
     assert.equal(getBSONTypeNumber(false), 8);
     assert.equal(getBSONTypeNumber(undefined), 6);
-    assert.equal(getBSONTypeNumber(() => {}), 13);
+    assert.equal(
+      getBSONTypeNumber(() => {}),
+      13
+    );
     assert.equal(getBSONTypeNumber(null), 10);
     assert.equal(getBSONTypeNumber(/[a-z]/g), 11);
     assert.equal(getBSONTypeNumber(new Date()), 9);

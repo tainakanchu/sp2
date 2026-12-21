@@ -11,7 +11,10 @@ export {
   type UpdateOperationCreator,
 } from "./updating/bound-create-update-operation";
 export { $merge } from "./updating/bound-merge-update-operations";
-export { $retarget, type BoundRetarget } from "./updating/bound-retarget-operation";
+export {
+  $retarget,
+  type BoundRetarget,
+} from "./updating/bound-retarget-operation";
 export {
   type AndFindOperation,
   type ComplexFindOperation,
@@ -88,9 +91,7 @@ export {
 
 export { createUpdateOperation } from "./updating/create-update-operation";
 export { mergeUpdateOperations } from "./updating/merge-update-operations";
-export {
-  normalizeQueryCondition,
-} from "./retrieving/normalize-query-condition";
+export { normalizeQueryCondition } from "./retrieving/normalize-query-condition";
 export { visitFindOperation } from "./retrieving/visit-find-operation";
 export { visitUpdateOperation } from "./updating/visit-update-operation";
 export { toMongoFindOperation } from "./retrieving/to-mongo-find-operation";
