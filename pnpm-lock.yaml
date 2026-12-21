@@ -215,19 +215,19 @@ importers:
 
   modules/main:
     dependencies:
-      '@sp2/format':
+      '@phenylene/sp2-format':
         specifier: workspace:^
         version: link:../format
-      '@sp2/retriever':
+      '@phenylene/sp2-retriever':
         specifier: workspace:^
         version: link:../retriever
-      '@sp2/updater':
+      '@phenylene/sp2-updater':
         specifier: workspace:^
         version: link:../updater
 
   modules/retriever:
     dependencies:
-      '@sp2/format':
+      '@phenylene/sp2-format':
         specifier: workspace:^
         version: link:../format
       fast-deep-equal:
@@ -236,10 +236,10 @@ importers:
 
   modules/updater:
     dependencies:
-      '@sp2/format':
+      '@phenylene/sp2-format':
         specifier: workspace:^
         version: link:../format
-      '@sp2/retriever':
+      '@phenylene/sp2-retriever':
         specifier: workspace:^
         version: link:../retriever
       fast-deep-equal:

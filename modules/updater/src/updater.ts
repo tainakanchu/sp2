@@ -13,9 +13,9 @@ import {
   reduceUpdateOperation,
   retargetOperation,
   sortByNotation,
-} from "@sp2/format";
+} from "@phenylene/sp2-format";
 
-import { classifyByComplexFindOperation } from "@sp2/retriever";
+import { classifyByComplexFindOperation } from "@phenylene/sp2-retriever";
 import deepEqual from "fast-deep-equal";
 import { appendArrayLike, objectWith } from "./es5-semantics.js";
 import { getObjectsToBeAssigned } from "./get-objects-to-be-assigned.js";

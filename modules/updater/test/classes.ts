@@ -1,4 +1,4 @@
-import { Restorable } from "@sp2/format";
+import { Restorable } from "@phenylene/sp2-format";
 
 @Restorable<Person>()
 export class Person {

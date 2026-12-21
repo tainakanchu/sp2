@@ -1,9 +1,16 @@
 {
-  "name": "@sp2/retriever",
+  "name": "@phenylene/sp2-retriever",
   "version": "1.6.4",
-  "description": "@sp2/retriever retrieves objects in array by MongoDB-like find operations.",
-  "bugs": "https://github.com/phenyl/sp2/issues",
-  "repository": "phenyl/sp2",
+  "description": "@phenylene/sp2-retriever retrieves objects in array by MongoDB-like find operations.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tainakanchu/sp2.git",
+    "directory": "modules/retriever"
+  },
+  "homepage": "https://github.com/tainakanchu/sp2/tree/HEAD/modules/retriever#readme",
+  "bugs": {
+    "url": "https://github.com/tainakanchu/sp2/issues"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20"
@@ -53,7 +60,7 @@
     "watch": "tsc -p tsconfig.build.json --watch"
   },
   "dependencies": {
-    "@sp2/format": "workspace:^",
+    "@phenylene/sp2-format": "workspace:^",
     "fast-deep-equal": "^3.0.0"
   },
   "publishConfig": {

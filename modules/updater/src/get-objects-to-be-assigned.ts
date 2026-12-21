@@ -1,4 +1,4 @@
-import { parseDocumentPath, DocumentPath } from "@sp2/format";
+import { parseDocumentPath, DocumentPath } from "@phenylene/sp2-format";
 
 export function getObjectsToBeAssigned(
   obj: Object,

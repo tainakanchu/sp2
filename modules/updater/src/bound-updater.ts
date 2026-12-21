@@ -1,7 +1,7 @@
 import {
   BoundGeneralUpdateOperation,
   BoundNonBreakingUpdateOperation,
-} from "@sp2/format";
+} from "@phenylene/sp2-format";
 
 import { update } from "./updater.js";
 

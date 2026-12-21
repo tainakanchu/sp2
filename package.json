@@ -3,9 +3,14 @@
   "version": "1",
   "private": true,
   "description": "Immutable updater of objects using JSON operation. This is the monorepo root; the packages are in modules/.",
-  "homepage": "https://github.com/phenyl/sp2#readme",
-  "bugs": "https://github.com/phenyl/sp2/issues",
-  "repository": "phenyl/sp2",
+  "homepage": "https://github.com/tainakanchu/sp2#readme",
+  "bugs": {
+    "url": "https://github.com/tainakanchu/sp2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tainakanchu/sp2.git"
+  },
   "license": "Apache-2.0",
   "author": "Shin Suzuki <shinout310@gmail.com>",
   "engines": {

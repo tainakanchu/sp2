@@ -9,7 +9,7 @@ import {
   GeneralUpdateOperation,
   NonBreakingUpdateOperation,
   UpdateOperationOrSetOperand,
-} from "@sp2/format";
+} from "@phenylene/sp2-format";
 import {
   update,
   updateAndRestore,

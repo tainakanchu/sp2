@@ -59,13 +59,13 @@ export {
   validateUpdateOperation,
   visitFindOperation,
   visitUpdateOperation,
-} from "@sp2/format";
+} from "@phenylene/sp2-format";
 
-export { checkCondition, retrieve } from "@sp2/retriever";
+export { checkCondition, retrieve } from "@phenylene/sp2-retriever";
 
 export {
   update,
   updateAndRestore,
   updateProp,
   updatePropAndRestore,
-} from "@sp2/updater";
+} from "@phenylene/sp2-updater";

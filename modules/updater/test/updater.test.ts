@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 
-import { $bind, toMongoUpdateOperation } from "@sp2/format";
+import { $bind, toMongoUpdateOperation } from "@phenylene/sp2-format";
 import { NonRestorablePerson, Person } from "./classes";
 import {
   update,

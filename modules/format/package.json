@@ -1,9 +1,16 @@
 {
-  "name": "@sp2/format",
+  "name": "@phenylene/sp2-format",
   "version": "1.6.4",
-  "description": "@sp2/format provides fundamental types and functions used in sp2.",
-  "bugs": "https://github.com/phenyl/sp2/issues",
-  "repository": "phenyl/sp2",
+  "description": "@phenylene/sp2-format provides fundamental types and functions used in sp2.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tainakanchu/sp2.git",
+    "directory": "modules/format"
+  },
+  "homepage": "https://github.com/tainakanchu/sp2/tree/HEAD/modules/format#readme",
+  "bugs": {
+    "url": "https://github.com/tainakanchu/sp2/issues"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20"

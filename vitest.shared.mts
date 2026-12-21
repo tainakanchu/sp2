@@ -6,7 +6,7 @@ import { defineProject } from "vitest/config";
  * - Test files are transformed by Vite (no TypeScript compiler involved).
  *   Type checking of the sources and tests, the type tests
  *   (`*-types.test.ts`) included, stays with `tsc` (`type-check` script).
- * - Workspace dependencies (@sp2/*) resolve through node_modules symlinks
+ * - Workspace dependencies (@phenylene/sp2-*) resolve through node_modules symlinks
  *   and the `import` condition of their "exports" to `modules/<name>/lib/esm`
  *   (the ES module build); `test` depends on `build` in turbo.json. They are
  *   externalized so Node loads them as-is instead of being re-transformed

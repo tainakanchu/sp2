@@ -5,7 +5,7 @@ export default mergeConfig(
   shared,
   defineProject({
     test: {
-      name: "@sp2/retriever",
+      name: "@phenylene/sp2-retriever",
     },
   })
 );

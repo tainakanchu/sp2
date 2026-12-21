@@ -18,10 +18,10 @@ import { publicPackages, root } from "./packages.mjs";
 /** Spot checks run in both builds: their results must be equal. */
 const operation = `{ $set: { "a.b": 1 }, $push: { c: { $each: [2, 3], $position: 0 } }, $inc: { n: 2 } }`;
 const behaviour = {
-  "@sp2/format": `(m) => [m.normalizeUpdateOperation(${operation}), m.mergeUpdateOperations({ $set: { x: 1 } }, ${operation}), m.toMongoFindOperation({ $and: [{ a: { $eq: 1 } }] }), m.parseDocumentPath("a.b[1].c"), m.$op().$set("a", 1)]`,
-  "@sp2/retriever": `(m) => m.retrieve([{ a: 1 }, { a: 2 }, { a: [3] }], { $or: [{ a: { $gt: 1 } }, { a: 3 }] })`,
-  "@sp2/updater": `(m) => [m.update({ a: { b: 0 }, c: [1], n: 1 }, ${operation}), m.updateProp({ p: { q: 1 } }, "p", { $set: { q: 2 } })]`,
-  sp2: `(m) => [m.update({ c: [1], n: 1 }, ${operation}), m.retrieve([{ a: 1 }], { a: 1 })]`,
+  "@phenylene/sp2-format": `(m) => [m.normalizeUpdateOperation(${operation}), m.mergeUpdateOperations({ $set: { x: 1 } }, ${operation}), m.toMongoFindOperation({ $and: [{ a: { $eq: 1 } }] }), m.parseDocumentPath("a.b[1].c"), m.$op().$set("a", 1)]`,
+  "@phenylene/sp2-retriever": `(m) => m.retrieve([{ a: 1 }, { a: 2 }, { a: [3] }], { $or: [{ a: { $gt: 1 } }, { a: 3 }] })`,
+  "@phenylene/sp2-updater": `(m) => [m.update({ a: { b: 0 }, c: [1], n: 1 }, ${operation}), m.updateProp({ p: { q: 1 } }, "p", { $set: { q: 2 } })]`,
+  "@phenylene/sp2": `(m) => [m.update({ c: [1], n: 1 }, ${operation}), m.retrieve([{ a: 1 }], { a: 1 })]`,
 };
 
 /**
@@ -30,9 +30,9 @@ const behaviour = {
  * Every result must be true.
  */
 const crossCopy = {
-  "@sp2/updater": `async (load) => {
-    const fmt = { esm: await load("@sp2/format", "import"), cjs: await load("@sp2/format", "require") };
-    const upd = { esm: await load("@sp2/updater", "import"), cjs: await load("@sp2/updater", "require") };
+  "@phenylene/sp2-updater": `async (load) => {
+    const fmt = { esm: await load("@phenylene/sp2-format", "import"), cjs: await load("@phenylene/sp2-format", "require") };
+    const upd = { esm: await load("@phenylene/sp2-updater", "import"), cjs: await load("@phenylene/sp2-updater", "require") };
     const obj = { a: { b: 1 }, list: [1] };
     const results = [];
     for (const f of ["esm", "cjs"]) {

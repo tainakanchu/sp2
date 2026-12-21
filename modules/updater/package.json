@@ -1,9 +1,16 @@
 {
-  "name": "@sp2/updater",
+  "name": "@phenylene/sp2-updater",
   "version": "1.6.4",
-  "description": "@sp2/updater provides core update() function of sp2.",
-  "bugs": "https://github.com/phenyl/sp2/issues",
-  "repository": "phenyl/sp2",
+  "description": "@phenylene/sp2-updater provides core update() function of sp2.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tainakanchu/sp2.git",
+    "directory": "modules/updater"
+  },
+  "homepage": "https://github.com/tainakanchu/sp2/tree/HEAD/modules/updater#readme",
+  "bugs": {
+    "url": "https://github.com/tainakanchu/sp2/issues"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20"
@@ -53,8 +60,8 @@
     "watch": "tsc -p tsconfig.build.json --watch"
   },
   "dependencies": {
-    "@sp2/format": "workspace:^",
-    "@sp2/retriever": "workspace:^",
+    "@phenylene/sp2-format": "workspace:^",
+    "@phenylene/sp2-retriever": "workspace:^",
     "fast-deep-equal": "^3.0.0"
   },
   "publishConfig": {

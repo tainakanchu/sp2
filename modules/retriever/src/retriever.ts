@@ -12,7 +12,7 @@ import {
   isOrFindOperation,
   isQueryCondition,
   normalizeQueryCondition,
-} from "@sp2/format";
+} from "@phenylene/sp2-format";
 
 import deepEqual from "fast-deep-equal";
 
@@ -40,7 +40,7 @@ export function checkCondition(value: any, condition: QueryCondition): boolean {
 
 /**
  * Classify values into OK or NG by given ComplexFindOperation.
- * Used internally at @sp2/updater and not for library users.
+ * Used internally at @phenylene/sp2-updater and not for library users.
  *
  * `ComplexFindOperation` is one of these three types.
  *
@@ -196,6 +196,7 @@ class Retriever {
         case "$near":
         case "$nearSphere":
           throw new Error(
+            // The former package name is kept: the message is runtime output.
             `Operator "${operator}" is currently unimplemented in @sp2/retriever.`
           );
         case "$all":
@@ -220,6 +221,7 @@ class Retriever {
         case "$bitsAnyClear":
         case "$bitsAnySet":
           throw new Error(
+            // The former package name is kept: the message is runtime output.
             `Operator "${operator}" is currently unimplemented in @sp2/retriever.`
           );
 

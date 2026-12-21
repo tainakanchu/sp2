@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 
-import { $bind } from "@sp2/format";
+import { $bind } from "@phenylene/sp2-format";
 import { $update } from "../src/bound-updater";
 import assert from "assert";
 

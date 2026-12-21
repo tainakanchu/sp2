@@ -1,9 +1,16 @@
 {
-  "name": "sp2",
+  "name": "@phenylene/sp2",
   "version": "1.6.4",
   "description": "Immutable updater of objects using JSON operation.",
-  "bugs": "https://github.com/phenyl/sp2/issues",
-  "repository": "phenyl/sp2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tainakanchu/sp2.git",
+    "directory": "modules/main"
+  },
+  "homepage": "https://github.com/tainakanchu/sp2/tree/HEAD/modules/main#readme",
+  "bugs": {
+    "url": "https://github.com/tainakanchu/sp2/issues"
+  },
   "keywords": [
     "immutable",
     "mutable",
@@ -61,8 +68,11 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@sp2/format": "workspace:^",
-    "@sp2/retriever": "workspace:^",
-    "@sp2/updater": "workspace:^"
+    "@phenylene/sp2-format": "workspace:^",
+    "@phenylene/sp2-retriever": "workspace:^",
+    "@phenylene/sp2-updater": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -23,4 +23,4 @@ export {
   type QueryOperator,
   type SimpleFindOperation,
   getNestedValue,
-} from "@sp2/format";
+} from "@phenylene/sp2-format";

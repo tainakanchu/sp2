@@ -231,7 +231,7 @@ type UpdateOperationMap = {
  * The following sample object in mongodb
  * { $rename: { "name.first": "name.fname" } }
  *
- * will be the following object in @sp2/updater.
+ * will be the following object in @phenylene/sp2-updater.
  *
  * { $rename: { "name.first": "fname" } }
  *

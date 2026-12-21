@@ -2,7 +2,7 @@ import { describe, it } from "vitest";
 import { checkCondition, retrieve } from "../src/retriever";
 
 import assert from "assert";
-import { createDocumentPath } from "@sp2/format";
+import { createDocumentPath } from "@phenylene/sp2-format";
 
 describe("retrieve() can retrieve objects", () => {
   const journal = {
