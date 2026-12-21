@@ -6,6 +6,7 @@ import {
 } from "./update-operation";
 
 import { DocumentPath } from "../common/document-path";
+import { objectWith } from "../common/es5-semantics";
 
 type KeyValuePair<OP extends UpdateOperator> = [DocumentPath, UpdateValue<OP>];
 
@@ -27,17 +28,21 @@ export function createUpdateOperation<OP extends UpdateOperator>(
   ...params: KeyValuePair<OP>[] | KeyValuePair<OP>
 ): UpdateOperation<OP> {
   if (isKeyValuePair(params)) {
-    const [docPath, value] = params;
+    const docPath = params[0];
+    const value = params[1];
     // @ts-ignore compatible with UpdateOperation<OP>
-    return { [operator]: { [docPath]: value } };
+    return objectWith(operator, objectWith(docPath, value));
   }
   // @ts-ignore compatible with UpdateOperation<OP>
-  return {
-    [operator]: params.reduce((acc, [docPath, value]) => {
+  return objectWith(
+    operator,
+    params.reduce((acc, pair) => {
+      const docPath = pair[0];
+      const value = pair[1];
       acc[docPath] = value;
       return acc;
-    }, <UpdateOperand<OP>>{}),
-  };
+    }, <UpdateOperand<OP>>{})
+  );
 }
 
 function isKeyValuePair<OP extends UpdateOperator>(

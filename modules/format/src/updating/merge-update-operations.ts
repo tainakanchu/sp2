@@ -8,6 +8,7 @@ import {
   UpdateOperator,
 } from "./update-operation";
 import { normalizeUpdateOperation } from "./normalize-update-operation";
+import { appendArrayLike } from "../common/es5-semantics";
 
 /**
  * Merge update operations.
@@ -166,7 +167,9 @@ function mergePullOperand<OP extends "$pull">(
         if (values.some((v) => deepEqual(v, value))) {
           ret[k] = query1;
         } else {
-          ret[k] = { $in: [...values, value] };
+          ret[k] = {
+            $in: appendArrayLike(appendArrayLike([], values), [value]),
+          };
         }
       } else if ("$eq" in query1 && "$in" in query2) {
         // merges $eq and $in query operators
@@ -175,7 +178,7 @@ function mergePullOperand<OP extends "$pull">(
         if (values.some((v) => deepEqual(v, value))) {
           ret[k] = query2;
         } else {
-          ret[k] = { $in: [value, ...values] };
+          ret[k] = { $in: appendArrayLike([value], values) };
         }
       }
     } else {
@@ -205,7 +208,10 @@ function mergeArrayOperand<OP extends "$push" | "$addToSet">(
 
   Object.entries(arrayOperand2).forEach(([k, v]) => {
     if (k in ret) {
-      const $each = [...ret[k].$each, ...v.$each];
+      const $each = appendArrayLike(
+        appendArrayLike([], ret[k].$each),
+        v.$each
+      );
       ret[k] = Object.assign({}, ret[k], { $each });
     } else {
       ret[k] = v;

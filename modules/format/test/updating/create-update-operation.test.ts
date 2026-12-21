@@ -24,4 +24,13 @@ describe("createUpdateOperation", () => {
       },
     });
   });
+
+  // Pins the behaviour of the original ES5 build, where `{ [key]: value }`
+  // is an assignment (src/common/es5-semantics.ts).
+  it("assigns the document path __proto__ instead of defining it", () => {
+    const value = { x: 1 };
+    const operation: any = createUpdateOperation("$set", "__proto__", value);
+    assert.deepStrictEqual(Object.keys(operation.$set), []);
+    assert.strictEqual(Object.getPrototypeOf(operation.$set), value);
+  });
 });

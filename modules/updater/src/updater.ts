@@ -17,6 +17,7 @@ import {
 
 import { classifyByComplexFindOperation } from "@sp2/retriever";
 import deepEqual from "fast-deep-equal";
+import { appendArrayLike, objectWith } from "./es5-semantics";
 import { getObjectsToBeAssigned } from "./get-objects-to-be-assigned";
 
 export interface UpdateFunction {
@@ -219,7 +220,7 @@ function setValue<T extends Object>(
       shallowCopied[key] = newValue;
       return shallowCopied;
     }
-    return Object.assign({}, objToBeAssigned, { [key]: newValue });
+    return Object.assign({}, objToBeAssigned, objectWith(key, newValue));
   }, value);
 }
 
@@ -257,7 +258,7 @@ class Updater {
       operand,
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath) || 0;
-        return { [docPath]: currentVal + value, ...valuesToSet };
+        return Object.assign(objectWith(docPath, currentVal + value), valuesToSet);
       },
       {}
     );
@@ -279,7 +280,7 @@ class Updater {
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath);
         if (currentVal == null || value < currentVal) {
-          return { [docPath]: value, ...valuesToSet };
+          return Object.assign(objectWith(docPath, value), valuesToSet);
         }
         return valuesToSet;
       },
@@ -303,7 +304,7 @@ class Updater {
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath);
         if (currentVal == null || value > currentVal) {
-          return { [docPath]: value, ...valuesToSet };
+          return Object.assign(objectWith(docPath, value), valuesToSet);
         }
         return valuesToSet;
       },
@@ -326,7 +327,7 @@ class Updater {
       operand,
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath) || 0;
-        return { [docPath]: currentVal * value, ...valuesToSet };
+        return Object.assign(objectWith(docPath, currentVal * value), valuesToSet);
       },
       {}
     );
@@ -350,7 +351,7 @@ class Updater {
         const newArr = value.$each.filter(
           (element: any) => !arr.some((arrEl: any) => deepEqual(arrEl, element))
         );
-        return { [docPath]: arr.concat(newArr), ...valuesToSet };
+        return Object.assign(objectWith(docPath, arr.concat(newArr)), valuesToSet);
       },
       {}
     );
@@ -371,7 +372,7 @@ class Updater {
       (valuesToSet, docPath, value) => {
         let arr = prepareArrayFromOperand(obj, docPath, "$pop");
         value === 1 ? arr.pop() : arr.shift();
-        return { [docPath]: arr, ...valuesToSet };
+        return Object.assign(objectWith(docPath, arr), valuesToSet);
       },
       {}
     );
@@ -396,7 +397,7 @@ class Updater {
           arr,
           complexFindOperation
         );
-        return { [docPath]: classified.ng, ...valuesToSet };
+        return Object.assign(objectWith(docPath, classified.ng), valuesToSet);
       },
       {}
     );
@@ -420,7 +421,7 @@ class Updater {
         arr = arr.filter(
           (val) => !valuesToPull.some((arrEl) => deepEqual(arrEl, val))
         );
-        return { [docPath]: arr, ...valuesToSet };
+        return Object.assign(objectWith(docPath, arr), valuesToSet);
       },
       {}
     );
@@ -444,7 +445,14 @@ class Updater {
         let position =
           modifier.$position != null ? modifier.$position : arr.length;
         let newArr = arr.slice();
-        newArr.splice(position, 0, ...modifier.$each);
+        newArr.splice.apply(
+          newArr,
+          appendArrayLike<any>([position, 0], modifier.$each) as [
+            number,
+            number,
+            ...any[]
+          ]
+        );
         if (modifier.$sort != null) {
           newArr = sortByNotation(newArr, modifier.$sort);
         }
@@ -454,7 +462,7 @@ class Updater {
               ? newArr.slice(0, modifier.$slice)
               : newArr.slice(modifier.$slice);
         }
-        return { [docPath]: newArr, ...valuesToSet };
+        return Object.assign(objectWith(docPath, newArr), valuesToSet);
       },
       {}
     );
@@ -479,7 +487,7 @@ class Updater {
         }
         const now = new Date();
         const time = typeSpecification.$type === "date" ? now : now.getTime();
-        return { [docPath]: time, ...valuesToSet };
+        return Object.assign(objectWith(docPath, time), valuesToSet);
       },
       {}
     );
@@ -501,13 +509,13 @@ class Updater {
       (valuesToSet, docPath, bit) => {
         const currentNum = getNestedValue(obj, docPath) || 0;
         if (bit.and != null) {
-          return { [docPath]: currentNum & bit.and, ...valuesToSet };
+          return Object.assign(objectWith(docPath, currentNum & bit.and), valuesToSet);
         }
         if (bit.or != null) {
-          return { [docPath]: currentNum | bit.or, ...valuesToSet };
+          return Object.assign(objectWith(docPath, currentNum | bit.or), valuesToSet);
         }
         if (bit.xor != null) {
-          return { [docPath]: currentNum ^ bit.xor, ...valuesToSet };
+          return Object.assign(objectWith(docPath, currentNum ^ bit.xor), valuesToSet);
         }
         return valuesToSet;
       },
@@ -545,7 +553,7 @@ class Updater {
         }
 
         return pathToLast
-          ? this.$set(newObj, { [pathToLast]: copiedLastObj })
+          ? this.$set(newObj, objectWith(pathToLast, copiedLastObj))
           : copiedLastObj;
       },
       obj
@@ -588,7 +596,7 @@ class Updater {
         copiedLastObj[newAttr] = lastObj[lastAttr];
 
         return pathToLast
-          ? this.$set(newObj, { [pathToLast]: copiedLastObj })
+          ? this.$set(newObj, objectWith(pathToLast, copiedLastObj))
           : copiedLastObj;
       },
       obj
@@ -614,10 +622,10 @@ class Updater {
           typeof _Constructor === "function"
             ? _Constructor
             : getNestedConstructor(originalObj, docPath);
-        return {
-          [docPath]: new Constructor(currentValue),
-          ...valuesToSet,
-        };
+        return Object.assign(
+          objectWith(docPath, new Constructor(currentValue)),
+          valuesToSet
+        );
       },
       {}
     );
@@ -639,17 +647,17 @@ class Updater {
       (valuesToSet, docPath, value) => {
         const currentVal = getNestedValue(obj, docPath);
         if (currentVal == null || typeof currentVal !== "object") {
-          return { [docPath]: value, ...valuesToSet };
+          return Object.assign(objectWith(docPath, value), valuesToSet);
         }
         if (Array.isArray(currentVal)) {
           throw new Error(
             `"$append" operator cannot be applied to an array. DocumentPath: "${docPath}".`
           );
         }
-        return {
-          [docPath]: Object.assign({}, currentVal, value),
-          ...valuesToSet,
-        };
+        return Object.assign(
+          objectWith(docPath, Object.assign({}, currentVal, value)),
+          valuesToSet
+        );
       },
       {}
     );

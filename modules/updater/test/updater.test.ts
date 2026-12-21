@@ -1040,3 +1040,32 @@ describe("updatePropAndRestore()", () => {
     );
   });
 });
+
+// The original build was compiled for ES5, where `{ [key]: value }` is an
+// assignment; these pin its behaviour for the key "__proto__" (an operation
+// parsed from JSON can have it as an own key), so that a change of the
+// compile target cannot change it unnoticed (src/es5-semantics.ts).
+describe("update() with the document path __proto__", () => {
+  it("does not replace the prototype of the result ($set)", () => {
+    const operation = JSON.parse('{ "$set": { "__proto__": { "x": 1 } } }');
+    const updated: any = update({ a: 1 }, operation);
+    assert.strictEqual(updated.x, undefined);
+    assert.strictEqual(Object.getPrototypeOf(updated), Object.prototype);
+    assert.deepStrictEqual(updated, { a: 1 });
+  });
+
+  it("does not replace the prototype of a nested object ($set)", () => {
+    const operation = JSON.parse('{ "$set": { "a.__proto__": { "x": 1 } } }');
+    const updated: any = update({ a: { b: 1 } }, operation);
+    assert.strictEqual(updated.a.x, undefined);
+    assert.strictEqual(Object.getPrototypeOf(updated.a), Object.prototype);
+    assert.deepStrictEqual(updated, { a: { b: 1 } });
+  });
+
+  it("does not replace the prototype of the result ($inc)", () => {
+    const operation = JSON.parse('{ "$inc": { "__proto__": 1 } }');
+    const updated: any = update({ a: 1 }, operation);
+    assert.deepStrictEqual(updated, { a: 1 });
+    assert.strictEqual(Object.getPrototypeOf(updated), Object.prototype);
+  });
+});

@@ -220,6 +220,15 @@ describe("retrieve() can retrieve objects", () => {
       const retrieved = retrieve(values, operation);
       assert.deepStrictEqual(retrieved, [{ foo: 14 }]);
     });
+
+    // Pins the behaviour of the original ES5 build, which read the operand
+    // by index rather than with the iterator protocol.
+    it("reads the operand by index, so an array-like object works", () => {
+      const values = [{ foo: 12 }, { foo: 13 }, { foo: 14 }];
+      const operation: any = { foo: { $mod: { 0: 5, 1: 4 } } };
+      const retrieved = retrieve(values, operation);
+      assert.deepStrictEqual(retrieved, [{ foo: 14 }]);
+    });
   });
 
   describe("$all", () => {

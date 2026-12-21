@@ -174,7 +174,10 @@ class Retriever {
             : getBSONTypeString(leftOperand) === condition.$type;
 
         case "$mod": {
-          const [divisor, remainder] = condition.$mod!;
+          // Read by index, as the original (ES5) build did.
+          const mod = condition.$mod!;
+          const divisor = mod[0];
+          const remainder = mod[1];
           return leftOperand % divisor === remainder;
         }
 

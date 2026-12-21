@@ -7,6 +7,7 @@ import {
 } from "./update-operation";
 
 import { normalizeUpdateOperation } from "./normalize-update-operation";
+import { objectWith } from "../common/es5-semantics";
 
 export type UpdateOperationVisitor = {
   [OP in UpdateOperator]?: ((
@@ -45,16 +46,17 @@ function visitOp<OP extends UpdateOperator>(
   let ret = Object.assign({}, updateOperation);
   const generalVisitor = visitor.operation;
   if (generalVisitor != null) {
-    ret = Object.assign(ret, {
+    ret = Object.assign(
+      ret,
       // @ts-ignore ret[operator] must exists as it was copied from updateOperatino.
-      [operator]: generalVisitor(ret[operator], operator),
-    });
+      objectWith(operator, generalVisitor(ret[operator], operator))
+    );
   }
   const specificVisitor: UpdateOperationVisitor[OP] = visitor[operator];
   if (specificVisitor != null) {
     const operand: GeneralRegularUpdateOperation[OP] = ret[operator];
     // @ts-ignore specificVisitor must be a compatible function.
-    ret = Object.assign(ret, { [operator]: specificVisitor(operand) });
+    ret = Object.assign(ret, objectWith(operator, specificVisitor(operand)));
   }
   return ret;
 }
