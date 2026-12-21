@@ -70,6 +70,7 @@
     "clean": "rm -rf lib",
     "lint": "oxlint src test",
     "lint:fix": "oxlint --fix src test",
+    "prepublishOnly": "node ../../scripts/check-release.mjs",
     "test": "vitest run",
     "type-check": "tsc --noEmit",
     "watch": "tsc -p tsconfig.build.json --watch"

@@ -48,7 +48,7 @@ pnpm install --frozen-lockfile
 pnpm release                           # check:release → clean → turbo build --force → changeset publish
 ```
 
-- **A published version cannot be taken back** (even after unpublishing, the version cannot be reused). `pnpm release` first runs `scripts/check-release.mjs` (also `pnpm check:release`): it refuses while changesets are pending (`.changeset/*.md`; skipped in prerelease mode, `.changeset/pre.json`) or while the packages do not share one version. Running the release before the version bump is merged would otherwise publish the current, unreleased versions. Do not bypass it by running `changeset publish` directly.
+- **A published version cannot be taken back** (even after unpublishing, the version cannot be reused). `scripts/check-release.mjs` (also `pnpm check:release`) refuses while changesets are pending (`.changeset/*.md`; skipped in prerelease mode, `.changeset/pre.json`) or while the packages do not share one version: before the version bump is merged, a publish would release the current, unreleased versions (1.6.4 until the first `changeset version`). `pnpm release` runs it first, and every package runs it as `prepublishOnly`, so a direct `pnpm publish`, `pnpm publish -r` or `changeset publish` is refused too. Never publish with `--ignore-scripts`, which skips it; use `pnpm release`.
 - `pnpm release` removes `lib/` and builds without the turbo cache, so that no output of deleted sources is published.
 - `changeset publish` runs `pnpm publish` per package, which replaces `workspace:^` with `^<version>`. It skips versions already on npm, so after a partial failure run it again.
 - Pass an OTP with `pnpm release --otp <code>`.
@@ -61,10 +61,10 @@ To look at the tarballs without publishing:
 ```bash
 pnpm clean && pnpm turbo run build --force
 pnpm check:pack                                    # contents and types of each tarball
-pnpm publish -r --dry-run --no-git-checks          # pnpm's list of what would be published
+pnpm publish -r --dry-run --no-git-checks --ignore-scripts   # pnpm's list of what would be published
 ```
 
-`pnpm check:dts`, `pnpm check:exports` and `pnpm check:pack` also run in CI.
+`--ignore-scripts` skips the `prepublishOnly` guard, which refuses a dry run too while changesets are pending; use it only with `--dry-run`. `pnpm check:dts`, `pnpm check:exports`, `pnpm check:pack` and `pnpm check:differential` also run in CI.
 
 ### Prerelease (optional)
 

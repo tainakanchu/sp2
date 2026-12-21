@@ -1,4 +1,7 @@
-// Guard run by `pnpm release` before anything is built or published.
+// Guard run by `pnpm release` before anything is built or published, and
+// by each package's `prepublishOnly`, so that a direct `pnpm publish` (or
+// `pnpm publish -r`) is refused too; `changeset publish` passes through it
+// once the versions are bumped.
 // Publishing a version to npm cannot be undone, so refuse when:
 //
 // - changesets are pending (.changeset/*.md other than README.md): the

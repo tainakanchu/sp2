@@ -80,6 +80,7 @@
     "clean": "rm -rf lib",
     "lint": "oxlint src",
     "lint:fix": "oxlint --fix src",
+    "prepublishOnly": "node ../../scripts/check-release.mjs",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
