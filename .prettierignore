@@ -1,0 +1,2 @@
+# Prettier 3 also reads .gitignore (lib/, coverage/, .turbo/, ...).
+pnpm-lock.yaml
