@@ -74,7 +74,8 @@ export function classifyByComplexFindOperation<T>(
     );
   }
   // case 3. cond is SimpleFindOperation ($nor means using unmateched ones)
-  return Retriever.classify(values, cond);
+  // T is unconstrained here, and TypeScript >= 5 does not assign it to Object.
+  return Retriever.classify(values as any[], cond);
 }
 
 /**
@@ -130,7 +131,7 @@ class Retriever {
       (classified, value) => {
         const isOk = documentPaths.every(documentPath => {
           const queryCondition = where[documentPath];
-          const nestedValue = getNestedValue(value, documentPath);
+          const nestedValue = getNestedValue(value as Object, documentPath);
           return this.checkCondition(
             nestedValue,
             normalizeQueryCondition(queryCondition)

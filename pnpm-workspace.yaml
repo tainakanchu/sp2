@@ -1,2 +1,8 @@
 packages:
   - "modules/*"
+
+# Dependency lifecycle scripts.
+allowBuilds:
+  # postinstall only verifies/optimizes the platform binary; esbuild
+  # (via tsx) works without it
+  esbuild: false

@@ -141,8 +141,10 @@ function mergePullOperand<OP extends "$pull">(
   const ret: RegularUpdateOperand<OP> = Object.assign({}, operand1);
   Object.entries(operand2).forEach(([k, v]) => {
     if (k in ret) {
-      const query1 = ret[k];
-      const query2 = v;
+      // The operands of $pull are QueryConditions or values; `in` below needs
+      // an object type, which TypeScript >= 5 checks.
+      const query1: any = ret[k];
+      const query2: any = v;
       if ("$eq" in query1 && "$eq" in query2) {
         // merges $eq query operators
         const value1 = query1["$eq"];

@@ -14,13 +14,13 @@
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "scripts": {
-    "build": "tsc --declaration",
+    "build": "tsc -p tsconfig.build.json",
     "clean": "rimraf $(cat ../../.temporary-files)",
     "lint": "oxlint src test",
     "lint:fix": "oxlint --fix src test",
-    "test": "mocha --require ts-node/register 'test/**/*.test.ts' --color always",
-    "type-check": "tsc --noEmit && tsc -p tsconfig.test.json",
-    "watch": "tsc --declaration --watch"
+    "test": "mocha --require tsx/cjs 'test/**/*.test.ts' --color always",
+    "type-check": "tsc --noEmit",
+    "watch": "tsc -p tsconfig.build.json --watch"
   },
   "dependencies": {
     "@sp2/format": "workspace:^",

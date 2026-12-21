@@ -17,18 +17,17 @@
   "license": "Apache-2.0",
   "author": "Shin Suzuki <shinout310@gmail.com>",
   "files": [
-    "index.js",
-    "index.d.ts",
+    "lib",
     "LICENSE",
     "README.md"
   ],
-  "main": "./index.js",
-  "types": "./index.d.ts",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
   "scripts": {
-    "build": "tsc --declaration",
+    "build": "tsc -p tsconfig.build.json",
     "clean": "rimraf $(cat ../../.temporary-files)",
-    "lint": "oxlint index.ts",
-    "lint:fix": "oxlint --fix index.ts",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint --fix src",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
