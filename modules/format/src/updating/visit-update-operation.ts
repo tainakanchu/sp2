@@ -4,10 +4,10 @@ import {
   UpdateOperationOrSetOperand,
   UpdateOperator,
   allUpdateOperators,
-} from "./update-operation";
+} from "./update-operation.js";
 
-import { normalizeUpdateOperation } from "./normalize-update-operation";
-import { objectWith } from "../common/es5-semantics";
+import { normalizeUpdateOperation } from "./normalize-update-operation.js";
+import { objectWith } from "../common/es5-semantics.js";
 
 export type UpdateOperationVisitor = {
   [OP in UpdateOperator]?: (

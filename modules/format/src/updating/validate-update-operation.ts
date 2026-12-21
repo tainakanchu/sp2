@@ -2,10 +2,10 @@ import {
   DocumentPath,
   createDocumentPath,
   parseDocumentPath,
-} from "../common/document-path";
+} from "../common/document-path.js";
 
-import { UpdateOperationOrSetOperand } from "./update-operation";
-import { normalizeUpdateOperation } from "./normalize-update-operation";
+import { UpdateOperationOrSetOperand } from "./update-operation.js";
+import { normalizeUpdateOperation } from "./normalize-update-operation.js";
 
 export type UpdateOperationValidationResult =
   | {

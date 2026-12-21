@@ -4,7 +4,7 @@ import {
   RegularUpdateOperand,
   UpdateOperand,
   UpdateOperationOrSetOperand,
-} from "./update-operation";
+} from "./update-operation.js";
 
 /**
  * 1. When no operators are found, convert it into $set operator.

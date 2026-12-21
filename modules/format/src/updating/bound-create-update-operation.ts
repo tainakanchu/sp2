@@ -9,7 +9,7 @@ import {
   BoundDocumentPathOfDepth7,
   BoundDocumentPathOfDepth8,
   NestedValue,
-} from "../common/bound-document-path";
+} from "../common/bound-document-path.js";
 import {
   GeneralUpdateOperation,
   NonBreakingOperator,
@@ -18,9 +18,9 @@ import {
   RegularUpdateValue,
   UpdateOperation,
   UpdateOperator,
-} from "./update-operation";
+} from "./update-operation.js";
 
-import { createUpdateOperation } from "./create-update-operation";
+import { createUpdateOperation } from "./create-update-operation.js";
 
 export const updateOpearationCreator = {
   $set: (...params: any[]): UpdateOperation<"$set"> =>

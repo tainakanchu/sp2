@@ -17,8 +17,8 @@ import {
 
 import { classifyByComplexFindOperation } from "@sp2/retriever";
 import deepEqual from "fast-deep-equal";
-import { appendArrayLike, objectWith } from "./es5-semantics";
-import { getObjectsToBeAssigned } from "./get-objects-to-be-assigned";
+import { appendArrayLike, objectWith } from "./es5-semantics.js";
+import { getObjectsToBeAssigned } from "./get-objects-to-be-assigned.js";
 
 export interface UpdateFunction {
   <T extends Object>(

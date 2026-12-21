@@ -4,10 +4,10 @@ import {
   isAndFindOperation,
   isNorFindOperation,
   isOrFindOperation,
-} from "./find-operation";
+} from "./find-operation.js";
 
-import { QueryCondition } from "./query-condition";
-import { normalizeQueryCondition } from "./normalize-query-condition";
+import { QueryCondition } from "./query-condition.js";
+import { normalizeQueryCondition } from "./normalize-query-condition.js";
 
 export type FindOperationVisitor = {
   simpleFindOperation?: (operation: SimpleFindOperation) => SimpleFindOperation;

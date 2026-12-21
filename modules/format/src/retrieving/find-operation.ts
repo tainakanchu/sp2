@@ -2,7 +2,7 @@ import {
   EqCondition,
   QueryCondition,
   firstKeyBeginsWithDollar,
-} from "./query-condition";
+} from "./query-condition.js";
 
 export type SimpleFindOperation = {
   [docPath: string]: QueryCondition | EqCondition;

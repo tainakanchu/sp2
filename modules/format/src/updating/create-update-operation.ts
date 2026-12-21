@@ -3,10 +3,10 @@ import {
   UpdateOperation,
   UpdateOperator,
   UpdateValue,
-} from "./update-operation";
+} from "./update-operation.js";
 
-import { DocumentPath } from "../common/document-path";
-import { objectWith } from "../common/es5-semantics";
+import { DocumentPath } from "../common/document-path.js";
+import { objectWith } from "../common/es5-semantics.js";
 
 type KeyValuePair<OP extends UpdateOperator> = [DocumentPath, UpdateValue<OP>];
 

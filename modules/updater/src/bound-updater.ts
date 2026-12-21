@@ -3,7 +3,7 @@ import {
   BoundNonBreakingUpdateOperation,
 } from "@sp2/format";
 
-import { update } from "./updater";
+import { update } from "./updater.js";
 
 export interface BoundUpdateFunction {
   <T extends Object>(obj: T, ...uOps: BoundNonBreakingUpdateOperation<T>[]): T;

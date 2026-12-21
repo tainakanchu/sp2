@@ -1,10 +1,13 @@
-import { BoundDocumentPath, NestedValue } from "../common/bound-document-path";
+import {
+  BoundDocumentPath,
+  NestedValue,
+} from "../common/bound-document-path.js";
 import {
   BoundGeneralUpdateOperation,
   BoundNonBreakingUpdateOperation,
-} from "./bound-create-update-operation";
+} from "./bound-create-update-operation.js";
 
-import { retargetOperation } from "./retarget-operation";
+import { retargetOperation } from "./retarget-operation.js";
 
 export function $retarget<T>(): BoundRetarget<T> {
   // @ts-expect-error surpress for typing.

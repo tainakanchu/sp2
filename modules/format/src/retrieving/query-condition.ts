@@ -1,4 +1,4 @@
-import { ComplexFindOperation } from "./find-operation";
+import { ComplexFindOperation } from "./find-operation.js";
 
 type TextQueryCondition = {
   $search?: string;

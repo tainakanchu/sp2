@@ -5,10 +5,10 @@ import {
   UpdateOperand,
   UpdateOperationOrSetOperand,
   UpdateOperator,
-} from "./update-operation";
+} from "./update-operation.js";
 
-import { DocumentPath } from "../common/document-path";
-import { normalizeUpdateOperation } from "./normalize-update-operation";
+import { DocumentPath } from "../common/document-path.js";
+import { normalizeUpdateOperation } from "./normalize-update-operation.js";
 
 /**
  * Retarget the given UpdateOperation to the given docPath.

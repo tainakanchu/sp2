@@ -1,6 +1,6 @@
-import { FindOperation } from "./find-operation";
-import { QueryCondition } from "./query-condition";
-import { visitFindOperation } from "./visit-find-operation";
+import { FindOperation } from "./find-operation.js";
+import { QueryCondition } from "./query-condition.js";
+import { visitFindOperation } from "./visit-find-operation.js";
 
 /**
  *

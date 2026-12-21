@@ -6,9 +6,9 @@ import {
   RegularUpdateOperand,
   UpdateOperationOrSetOperand,
   UpdateOperator,
-} from "./update-operation";
-import { normalizeUpdateOperation } from "./normalize-update-operation";
-import { appendArrayLike } from "../common/es5-semantics";
+} from "./update-operation.js";
+import { normalizeUpdateOperation } from "./normalize-update-operation.js";
+import { appendArrayLike } from "../common/es5-semantics.js";
 
 /**
  * Merge update operations.

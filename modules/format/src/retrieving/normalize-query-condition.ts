@@ -1,4 +1,4 @@
-import { EqCondition, QueryCondition } from "./query-condition";
+import { EqCondition, QueryCondition } from "./query-condition.js";
 
 /**
  * QueryCondition | EqCondition => QueryCondition

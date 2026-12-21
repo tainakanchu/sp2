@@ -2,7 +2,7 @@ export {
   checkCondition,
   retrieve,
   classifyByComplexFindOperation,
-} from "./retriever";
+} from "./retriever.js";
 
 export {
   type AndFindOperation,

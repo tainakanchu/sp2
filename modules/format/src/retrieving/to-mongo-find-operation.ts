@@ -3,11 +3,11 @@ import {
   FindOperation,
   SimpleFindOperation,
   complexFindOperationIsSimpleFindOperation,
-} from "./find-operation";
+} from "./find-operation.js";
 
-import { QueryCondition } from "./query-condition";
-import { convertToDotNotationString } from "../common/document-path";
-import { visitFindOperation } from "./visit-find-operation";
+import { QueryCondition } from "./query-condition.js";
+import { convertToDotNotationString } from "../common/document-path.js";
+import { visitFindOperation } from "./visit-find-operation.js";
 
 export function toMongoFindOperation<T extends FindOperation>(operation: T): T {
   return visitFindOperation(operation, {

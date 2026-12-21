@@ -3,10 +3,10 @@ import {
   RegularUpdateOperand,
   RegularUpdateValue,
   UpdateOperator,
-} from "./update-operation";
+} from "./update-operation.js";
 
-import { DocumentPath } from "../common/document-path";
-import { normalizeUpdateOperation } from "./normalize-update-operation";
+import { DocumentPath } from "../common/document-path.js";
+import { normalizeUpdateOperation } from "./normalize-update-operation.js";
 
 export type UpdateOperandReducer<T, OP extends UpdateOperator> = (
   acc: T,

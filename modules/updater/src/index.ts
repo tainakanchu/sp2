@@ -3,7 +3,7 @@ export {
   updateAndRestore,
   updateProp,
   updatePropAndRestore,
-} from "./updater";
+} from "./updater.js";
 
 export {
   $bind,

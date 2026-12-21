@@ -1,12 +1,12 @@
-import { BoundDocumentPathCreator } from "../common/bound-document-path";
-import { BoundMergeOperations } from "./bound-merge-update-operations";
-import { BoundRetarget } from "./bound-retarget-operation";
-import { UpdateOperationCreator } from "./bound-create-update-operation";
-import { UpdateOperator } from "./update-operation";
-import { createDocumentPath } from "../common/document-path";
-import { mergeUpdateOperations } from "./merge-update-operations";
-import { retargetOperation } from "./retarget-operation";
-import { updateOpearationCreator } from "./bound-create-update-operation";
+import { BoundDocumentPathCreator } from "../common/bound-document-path.js";
+import { BoundMergeOperations } from "./bound-merge-update-operations.js";
+import { BoundRetarget } from "./bound-retarget-operation.js";
+import { UpdateOperationCreator } from "./bound-create-update-operation.js";
+import { UpdateOperator } from "./update-operation.js";
+import { createDocumentPath } from "../common/document-path.js";
+import { mergeUpdateOperations } from "./merge-update-operations.js";
+import { retargetOperation } from "./retarget-operation.js";
+import { updateOpearationCreator } from "./bound-create-update-operation.js";
 
 const updateOperationCreatorAndDocumentPathCreatorAndRetargetFunctionAndMergeFunction =
   Object.assign({}, updateOpearationCreator, {

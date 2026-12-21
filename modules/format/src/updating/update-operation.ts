@@ -1,5 +1,5 @@
-import { ComplexFindOperation } from "../retrieving/find-operation";
-import { SortNotation } from "../common/sort-by-notation";
+import { ComplexFindOperation } from "../retrieving/find-operation.js";
+import { SortNotation } from "../common/sort-by-notation.js";
 
 /**
  * `GeneralUpdateOperation` contains all the types of `UpdateOperation`s.

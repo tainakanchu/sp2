@@ -1,4 +1,7 @@
-import { createDocumentPath, getNestedValueWithoutType } from "./document-path";
+import {
+  createDocumentPath,
+  getNestedValueWithoutType,
+} from "./document-path.js";
 
 type Attribute = string | number;
 type DocumentPathSegment<K extends Attribute> = K extends string

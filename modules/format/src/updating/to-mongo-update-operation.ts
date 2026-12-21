@@ -1,8 +1,8 @@
-import { GeneralUpdateOperation, UpdateOperand } from "./update-operation";
+import { GeneralUpdateOperation, UpdateOperand } from "./update-operation.js";
 
-import { convertComplexFindOperationToMongoFormat } from "../retrieving/to-mongo-find-operation";
-import { convertToDotNotationString } from "../common/document-path";
-import { visitUpdateOperation } from "./visit-update-operation";
+import { convertComplexFindOperationToMongoFormat } from "../retrieving/to-mongo-find-operation.js";
+import { convertToDotNotationString } from "../common/document-path.js";
+import { visitUpdateOperation } from "./visit-update-operation.js";
 
 export function toMongoUpdateOperation(
   updateOperation: GeneralUpdateOperation
