@@ -1,11 +1,19 @@
 # sp2 - Immutable updater of objects using JSON operation
 
-[![Github Workflow](https://github.com/phenyl/sp2/workflows/Build/badge.svg)](https://github.com/phenyl/sp2/actions)
-[![Coverage Status](https://coveralls.io/repos/github/phenyl/sp2/badge.svg?branch=master)](https://coveralls.io/github/phenyl/sp2?branch=master)
-[![npm version](https://img.shields.io/npm/v/sp2.svg?style=flat)](https://www.npmjs.com/package/sp2)
-![types](https://img.shields.io/npm/types/sp2.svg?style=flat)
-![npm downloads](https://img.shields.io/npm/dm/@sp2/updater.svg?style=flat)
-![license](https://img.shields.io/npm/l/sp2.svg?style=flat)
+[![CI](https://github.com/tainakanchu/sp2/actions/workflows/ci.yml/badge.svg)](https://github.com/tainakanchu/sp2/actions/workflows/ci.yml)
+
+> **This is a fork of [phenyl/sp2](https://github.com/phenyl/sp2), maintained separately.**
+> Its packages are planned to be published to npm as `@phenylene/sp2`, `@phenylene/sp2-format`, `@phenylene/sp2-updater` and `@phenylene/sp2-retriever` (1.7.0); they are **not published yet**.
+> The `sp2` and `@sp2/*` packages on npm come from the original project, not from this repository.
+>
+> | Upstream package | This fork                  |
+> | ---------------- | -------------------------- |
+> | `sp2`            | `@phenylene/sp2`           |
+> | `@sp2/format`    | `@phenylene/sp2-format`    |
+> | `@sp2/updater`   | `@phenylene/sp2-updater`   |
+> | `@sp2/retriever` | `@phenylene/sp2-retriever` |
+>
+> The API is upstream's 1.6 API with a few additions. The changes are described in [.changeset/](.changeset) until the release, then in each package's `CHANGELOG.md`.
 
 `sp2` is an immutable updater of objects using JSON operation.
 Suitable for flux state transition like [Redux](https://redux.js.org).
@@ -45,20 +53,24 @@ Portability means that procedures are expressed by JSON data. This makes procedu
 
 ## Installation
 
+Once `@phenylene/sp2` is published (it is not yet):
+
 ```sh
-npm install sp2
+npm install @phenylene/sp2
 ```
 
 ```sh
-yarn add sp2
+pnpm add @phenylene/sp2
 ```
+
+Requires Node.js 20 or later. The packages ship ES modules (`import`) and CommonJS (`require`) with TypeScript declarations.
 
 ---
 
 ## Example
 
 ```js
-import { update } from "sp2";
+import { update } from "@phenylene/sp2";
 
 const person = {
   name: { first: "Smith", last: "Doe" },
@@ -82,7 +94,7 @@ With TypeScript, `sp2` can infer the types of nested properties and values.
 To do so, prepare a type and operation-creating functions using `$bind<T>()` like the following example.
 
 ```ts
-import { $bind, update } from "sp2";
+import { $bind, update } from "@phenylene/sp2";
 
 // target object type
 type Person = {
@@ -187,7 +199,7 @@ Object to be copied and updated new values. Note that **obj is unchanged after t
 Unchanged values are shallowly copied to the returned object.
 
 ```js
-import { update } from "sp2";
+import { update } from "@phenylene/sp2";
 const obj = { foo: { bar: 1 }, baz: { biz: 2 } };
 const newObj = update(obj, { "baz.biz": 3 });
 assert(obj.foo === newObj.foo); // unchanged values are shallowly copied
@@ -220,7 +232,7 @@ However, when `update` itself is assigned to a function type or passed as a call
 its generic signatures accept any return type, so such a function type is not checked against the operations either.
 
 ```ts
-import { GeneralUpdateOperation, update } from "sp2";
+import { GeneralUpdateOperation, update } from "@phenylene/sp2";
 
 type State = { count: number; name?: string };
 declare const state: State;
@@ -261,7 +273,7 @@ See update() API docs.
 ### Example
 
 ```js
-import { updateProp } from "sp2";
+import { updateProp } from "@phenylene/sp2";
 const obj = { foo: { bar: 1 }, baz: { biz: 2 } };
 const newObj = updateProp(obj, "baz", { $inc: { biz: 1 } });
 
@@ -299,7 +311,7 @@ New operation object is returned.
 ### Example
 
 ```js
-import { retarget, update } from "sp2";
+import { retarget, update } from "@phenylene/sp2";
 const parent = { child: { foo: { bar: 123 } } };
 const childOp = { $mul: { "foo.bar": 2 } };
 const parentOp = retarget(parent, "child", childOp);
@@ -338,7 +350,7 @@ Roughly, Restorable object is an instance which can re-created by passing its JS
 Restorablility can be guaranteed by `@Restorable` decorator (TypeScript's grammer, see the following example).
 
 ```ts
-import { Restorable } from "sp2";
+import { Restorable } from "@phenylene/sp2";
 
 @Restorable<Person>()
 class Person {
@@ -409,7 +421,7 @@ The same arguments as `updateProp()` but it also restores the original object.
 Convert UpdateOperation to Restorable JSON format.
 
 ```js
-import { toJSON } from "sp2";
+import { toJSON } from "@phenylene/sp2";
 class Name {
   constructor(params) {
     this.first = params.first;
@@ -428,7 +440,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(toJSON(op))).$restore.name, "");
 **[Experimental]** Merge UpdateOperations into one UpdateOperation.
 
 ```js
-import { mergeOperations } from "sp2";
+import { mergeOperations } from "@phenylene/sp2";
 const merged = mergeOperations({ $set: { foo: 123 } }, { $inc: { count: 1 } });
 assert.deepEqual(merged, {
   $set: { foo: 123 },
@@ -441,7 +453,7 @@ assert.deepEqual(merged, {
 Convert SetOperand to normalized operation.
 
 ```js
-import { normalizeOperation } from 'sp2'
+import { normalizeOperation } from '@phenylene/sp2'
 const op = { 'baz.biz': 3 })
 assert.deepEqual(normalizeOperation(op), { $set: { 'baz.biz': 3 } })
 ```
