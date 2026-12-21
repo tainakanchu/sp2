@@ -30,8 +30,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@sp2/format": "^1.6.4",
-    "@sp2/retriever": "^1.6.4",
-    "@sp2/updater": "^1.6.4"
+    "@sp2/format": "workspace:^",
+    "@sp2/retriever": "workspace:^",
+    "@sp2/updater": "workspace:^"
   }
 }

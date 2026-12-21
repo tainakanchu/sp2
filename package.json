@@ -2,48 +2,36 @@
   "name": "sp2-monorepo-root",
   "version": "1",
   "private": true,
-  "description": "Immutable updater of objects using JSON operation. This is the monorepo root and `modules/main` package is the one that is published.",
+  "description": "Immutable updater of objects using JSON operation. This is the monorepo root; the packages are in modules/.",
   "homepage": "https://github.com/phenyl/sp2#readme",
   "bugs": "https://github.com/phenyl/sp2/issues",
   "repository": "phenyl/sp2",
   "license": "Apache-2.0",
   "author": "Shin Suzuki <shinout310@gmail.com>",
   "engines": {
-    "npm": ">=6.13.4",
-    "yarn": ">=1.21.1"
+    "node": ">=26",
+    "pnpm": ">=12.29.0"
   },
   "scripts": {
-    "prepare": "yarn build",
-    "build": "lerna run build",
-    "cov-test": "lerna run cov-test",
-    "clean": "lerna run clean && lerna clean --yes",
-    "clean-tmp": "lerna run clean",
-    "commit": "npx git-cz",
-    "lint": "lerna run lint",
-    "test": "lerna run test",
-    "type-check": "lerna run type-check",
-    "watch": "lerna run watch --parallel"
-  },
-  "workspaces": {
-    "packages": [
-      "modules/*"
-    ]
+    "build": "pnpm -r run build",
+    "clean": "pnpm -r run clean",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm -r run test",
+    "type-check": "pnpm -r run type-check",
+    "watch": "pnpm -r --parallel run watch"
   },
   "devDependencies": {
     "@types/mocha": "8.2.2",
     "@types/node": "14.14.20",
     "@typescript-eslint/parser": "^4.12.0",
-    "coveralls": "3.1.0",
     "eslint": "^7.17.0",
     "eslint-plugin-prettier": "3.3.1",
     "eslint-plugin-typescript": "0.14.0",
-    "lcov-result-merger": "3.1.0",
-    "lerna": "3.20.2",
     "mocha": "8.2.1",
-    "nyc": "15.1.0",
     "prettier": "2.2.1",
     "rimraf": "3.0.2",
     "ts-node": "9.1.1",
     "typescript": "4.3.4"
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

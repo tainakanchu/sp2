@@ -15,7 +15,6 @@
   "types": "./lib/index.d.ts",
   "scripts": {
     "build": "tsc --declaration",
-    "cov-test": "nyc npm test --color always",
     "clean": "rimraf $(cat ../../.temporary-files)",
     "lint": "eslint 'src/**/*.ts' 'test/**/*.ts' --fix",
     "test": "mocha --require ts-node/register 'test/**/*.test.ts' --color always",
@@ -23,7 +22,7 @@
     "watch": "tsc --declaration --watch"
   },
   "dependencies": {
-    "@sp2/format": "^1.6.4",
+    "@sp2/format": "workspace:^",
     "fast-deep-equal": "^3.0.0"
   },
   "publishConfig": {
