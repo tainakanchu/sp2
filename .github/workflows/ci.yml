@@ -37,6 +37,35 @@ jobs:
       # Sources and tests, the type tests (*-types.test.ts) included; turbo
       # builds the dependencies first (workspace types come from lib/*.d.ts)
       - run: pnpm type-check
+      # The published declarations (lib/*.d.ts, lib/esm/*.d.ts) compile
+      # without skipLibCheck
+      - run: pnpm check:dts
+      # Every package loads with require() and import() and exports the same
+      # names, and the two builds behave the same
+      - run: pnpm check:exports
+      # The packed tarballs: no sources or tests, every path the manifest
+      # names is packed, and @arethetypeswrong/cli finds no type problems
+      - run: pnpm check:pack
+
+  exports-node20:
+    # The published packages declare engines.node >=20, below what the test
+    # toolchain runs on (Vitest 5 needs >=22.12): build with the development
+    # version, then load both builds of every package on Node.js 20.
+    name: check:exports (Node 20)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node -v && node scripts/check-exports.mjs
 
   test:
     runs-on: ubuntu-latest
