@@ -1,4 +1,4 @@
-# sp2 - Immutable updater of objects using JSON operation
+# sp2 (Phenylene fork) - Immutable updater of objects using JSON operation
 
 [![CI](https://github.com/tainakanchu/sp2/actions/workflows/ci.yml/badge.svg)](https://github.com/tainakanchu/sp2/actions/workflows/ci.yml)
 
@@ -13,7 +13,9 @@
 > | `@sp2/updater`   | `@phenylene/sp2-updater`   |
 > | `@sp2/retriever` | `@phenylene/sp2-retriever` |
 >
-> The API is upstream's 1.6 API with a few additions. The changes are described in [.changeset/](.changeset) until the release, then in each package's `CHANGELOG.md`.
+> The API is upstream's 1.6 API with a few additions. A summary is in [Changes from upstream sp2](#changes-from-upstream-sp2); the details are in [.changeset/](.changeset) until the release, then in each package's `CHANGELOG.md`.
+>
+> This fork is not an official release of the sp2 project.
 
 `sp2` is an immutable updater of objects using JSON operation.
 Suitable for flux state transition like [Redux](https://redux.js.org).
@@ -33,6 +35,16 @@ const newObj = update(obj, operation);
 ```
 
 ---
+
+## Changes from upstream sp2
+
+This fork modifies the source of upstream sp2 1.6.4. None of these changes is published yet; they are planned for 1.7.0.
+
+- **Package names**: `sp2` and `@sp2/*` become `@phenylene/sp2`, `@phenylene/sp2-format`, `@phenylene/sp2-updater` and `@phenylene/sp2-retriever` (same four-package structure).
+- **Types**: `update()` and `updateProp()` accept an explicit return type argument (for example `update<State>(state, ...operations)`); calls without type arguments are typed as before. The declaration files compile without `skipLibCheck`.
+- **Distribution**: ES2022 output, both ES modules and CommonJS through `exports`, Node.js 20 or later. Deep imports other than `<package>/lib` and `<package>/lib/*` no longer resolve.
+- **Runtime behaviour**: unchanged from 1.6.4, which a differential test against the 1.6.4 packages checks in CI. One exception: `update`, `updateProp` and the operation creators are now arrow functions, so they cannot be called with `new`.
+- **Toolchain**: pnpm, TypeScript 7, Vitest, oxlint, Prettier 3, turbo and Changesets instead of yarn, lerna and mocha (see [docs/adr/0001-fork-and-toolchain.md](./docs/adr/0001-fork-and-toolchain.md)).
 
 ## Features
 
@@ -845,4 +857,4 @@ JSON.stringify(updateOperationToJSON(operation)); // {"$restore":{"foo":""}}
 
 # LICENSE
 
-Apache License 2.0
+Apache License 2.0 (see [LICENSE](./LICENSE)). This fork is a modified version of sp2, the original work of the sp2 authors; the modifications are described in [Changes from upstream sp2](#changes-from-upstream-sp2) and in the git history.
