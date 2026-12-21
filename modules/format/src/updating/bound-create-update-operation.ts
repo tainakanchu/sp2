@@ -77,7 +77,7 @@ Object.freeze(updateOpearationCreator);
 export function $op<T>(): {
   [OP in UpdateOperator]: UpdateOperationCreator<OP, T>;
 } {
-  // @ts-ignore surpress for typing.
+  // @ts-expect-error surpress for typing.
   return updateOpearationCreator;
 }
 

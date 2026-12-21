@@ -323,7 +323,7 @@ export interface BoundDocumentPathCreator<T> {
 }
 
 export function $path<T>(): BoundDocumentPathCreator<T> {
-  // @ts-ignore surpress for typing.
+  // @ts-expect-error surpress for typing.
   return createDocumentPath;
 }
 

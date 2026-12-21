@@ -21,19 +21,19 @@ export type OrFindOperation = {
 export function isAndFindOperation(
   val: FindOperation
 ): val is AndFindOperation {
-  // @ts-ignore
+  // @ts-expect-error $and is not a property of every FindOperation.
   return val.$and != null;
 }
 
 export function isNorFindOperation(
   val: FindOperation
 ): val is NorFindOperation {
-  // @ts-ignore
+  // @ts-expect-error $nor is not a property of every FindOperation.
   return val.$nor != null;
 }
 
 export function isOrFindOperation(val: FindOperation): val is OrFindOperation {
-  // @ts-ignore
+  // @ts-expect-error $or is not a property of every FindOperation.
   return val.$or != null;
 }
 

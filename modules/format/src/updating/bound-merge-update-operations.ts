@@ -6,7 +6,7 @@ import {
 import { mergeUpdateOperations } from "./merge-update-operations";
 
 export function $merge<T>(): BoundMergeOperations<T> {
-  // @ts-ignore surpress for typing.
+  // @ts-expect-error surpress for typing.
   return mergeUpdateOperations;
 }
 

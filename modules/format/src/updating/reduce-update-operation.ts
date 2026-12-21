@@ -41,11 +41,10 @@ export function reduceUpdateOperation<T, OP extends UpdateOperator>(
 ): T {
   const uOp = normalizeUpdateOperation(operation);
   return Object.entries(uOp).reduce((acc, val, i) => {
-    // @ts-ignore operator is UpdateOperator
+    // @ts-expect-error operator is UpdateOperator
     const operator: UpdateOperator = val[0];
-    // @ts-ignore operator is UpdateOperator
     const operand: RegularUpdateOperand<typeof operator> = val[1];
-    // @ts-ignore compatible
+    // @ts-expect-error compatible
     return fn(acc, operator, operand, i);
   }, initialValue);
 }

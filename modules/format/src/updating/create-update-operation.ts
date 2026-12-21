@@ -30,10 +30,8 @@ export function createUpdateOperation<OP extends UpdateOperator>(
   if (isKeyValuePair(params)) {
     const docPath = params[0];
     const value = params[1];
-    // @ts-ignore compatible with UpdateOperation<OP>
     return objectWith(operator, objectWith(docPath, value));
   }
-  // @ts-ignore compatible with UpdateOperation<OP>
   return objectWith(
     operator,
     params.reduce((acc, pair) => {

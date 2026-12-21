@@ -109,7 +109,7 @@ export function updateAndRestore<T extends Object>(
 ): T {
   const updatedObj = update(obj, uOp);
   const Constructor = obj.constructor;
-  // @ts-ignore Constructor is valid.
+  // @ts-expect-error Constructor is valid.
   return new Constructor(updatedObj);
 }
 
@@ -123,7 +123,7 @@ export function updatePropAndRestore<T extends Object>(
 ): T {
   const updatedObj = updateProp(obj, docPath, uOp);
   const Constructor = obj.constructor;
-  // @ts-ignore Constructor is valid.
+  // @ts-expect-error Constructor is valid.
   return new Constructor(updatedObj);
 }
 
@@ -207,7 +207,7 @@ function setValue<T extends Object>(
   // assert(revObjsToBeAssigned.length === revKeys.length)
   // assert(revObjsToBeAssigned.length >= 1)
 
-  // @ts-ignore revObjsToBeAssigned[0] always exists.
+  // @ts-expect-error revObjsToBeAssigned[0] always exists.
   const originalValue = revObjsToBeAssigned[0][revKeys[0]];
   if (deepEqual(originalValue, value)) {
     return obj;
@@ -542,11 +542,11 @@ class Updater {
         let copiedLastObj: any[] | Object;
         if (Array.isArray(lastObj)) {
           copiedLastObj = lastObj.slice();
-          // @ts-ignore non-null access.
+          // @ts-expect-error non-null access.
           copiedLastObj[lastAttr] = undefined;
         } else if (lastObj != null) {
           copiedLastObj = Object.assign({}, lastObj);
-          // @ts-ignore non-null access.
+          // @ts-expect-error non-null access.
           delete copiedLastObj[lastAttr];
         } else {
           return obj;
@@ -589,10 +589,8 @@ class Updater {
         }
 
         const copiedLastObj = Object.assign({}, lastObj);
-        // @ts-ignore non-null access.
         delete copiedLastObj[lastAttr];
 
-        // @ts-ignore non-null access.
         copiedLastObj[newAttr] = lastObj[lastAttr];
 
         return pathToLast

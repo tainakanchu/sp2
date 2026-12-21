@@ -60,7 +60,7 @@ export function createDocumentPath(...attributes: Attribute[]): DocumentPath {
         : `${docPath}[${attr.toString()}]`,
     ""
   );
-  // @ts-ignore "joined" must be string here.
+  // @ts-expect-error "joined" must be string here.
   return joined.charAt(0) === "." ? joined.slice(1) : joined;
 }
 
@@ -96,7 +96,7 @@ export function getNestedValueWithoutType(
   let currentObj = obj;
   for (const key of keys) {
     try {
-      // @ts-ignore allow nullable access here.
+      // @ts-expect-error allow nullable access here.
       currentObj = currentObj[key];
     } catch (e) {
       if (noNullAccess) {
@@ -123,7 +123,7 @@ export function hasOwnNestedProperty(
     if (!currentObj || !(key in currentObj)) {
       return false;
     }
-    // @ts-ignore this access must be safe.
+    // @ts-expect-error this access must be safe.
     currentObj = currentObj[key];
   }
   return true;

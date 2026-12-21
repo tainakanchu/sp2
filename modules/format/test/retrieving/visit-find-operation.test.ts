@@ -100,9 +100,9 @@ describe("visitFindOperation", () => {
         },
       });
       assert(visited.length === 3);
-      // @ts-ignore
+      // @ts-expect-error the result is a FindOperation.
       assert(result.$and != null);
-      // @ts-ignore
+      // @ts-expect-error the result is a FindOperation.
       assert(result.$or == null);
     });
 
@@ -123,9 +123,9 @@ describe("visitFindOperation", () => {
         },
       });
       assert(visited.length === 3);
-      // @ts-ignore
+      // @ts-expect-error the result is a FindOperation.
       assert(result.$and != null);
-      // @ts-ignore
+      // @ts-expect-error the result is a FindOperation.
       assert(result.$nor == null);
     });
 
@@ -146,9 +146,9 @@ describe("visitFindOperation", () => {
         },
       });
       assert(visited.length === 3);
-      // @ts-ignore
+      // @ts-expect-error the result is a FindOperation.
       assert(result.$nor != null);
-      // @ts-ignore
+      // @ts-expect-error the result is a FindOperation.
       assert(result.$or == null);
     });
   });

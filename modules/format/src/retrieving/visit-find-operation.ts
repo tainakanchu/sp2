@@ -39,7 +39,7 @@ export function visitFindOperation<T extends FindOperation>(
       $or: where.$or.map(subWhere => visitFindOperation(subWhere, visitor)),
     } as T;
   }
-  // @ts-ignore `where` is SimpleFindOperation
+  // @ts-expect-error `where` is SimpleFindOperation
   return visitSimpleFindOperation(where as SimpleFindOperation, visitor);
 }
 

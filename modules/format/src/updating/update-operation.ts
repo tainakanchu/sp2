@@ -292,7 +292,7 @@ Object.freeze(allUpdateOperatorMap);
  * DO NOT directly modify this array at any libraries.
  * Use allUpdateOperators.slice() for modification.
  */
-// @ts-ignore Object.keys().
+// @ts-expect-error Object.keys().
 export const allUpdateOperators: UpdateOperator[] = Object.keys(
   allUpdateOperatorMap
 );
@@ -318,6 +318,5 @@ interface DecoratorFunction<T> {
 }
 
 export function Restorable<T>(): DecoratorFunction<T> {
-  // @ts-ignore
   return () => {};
 }

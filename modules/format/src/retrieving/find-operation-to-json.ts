@@ -35,6 +35,6 @@ export function queryConditionToJSON(
 
 function regexToJSON(regex: RegExp): { pattern: string; flags?: string } {
   const matched = regex.toString().match(/\/(.*?)\/([gimy]*)?$/);
-  // @ts-ignore stringified regex always match the pattern.
+  // @ts-expect-error stringified regex always match the pattern.
   return { pattern: matched[1], flags: matched[2] };
 }

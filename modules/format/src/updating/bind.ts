@@ -27,6 +27,6 @@ export function $bind<T>(): {
   $path: BoundDocumentPathCreator<T>;
   $retarget: BoundRetarget<T>;
 } {
-  // @ts-ignore surpress for typing.
+  // @ts-expect-error surpress for typing.
   return updateOperationCreatorAndDocumentPathCreatorAndRetargetFunctionAndMergeFunction;
 }

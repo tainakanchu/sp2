@@ -12,9 +12,9 @@ export function sortByNotation<T>(arr: T[], sortNotation: SortNotation): T[] {
     for (const sortDnStr of sortDnStrs) {
       const direction = sortNotation[sortDnStr];
       const comparisonResult = compareByDirection(
-        // @ts-ignore a must be Object.
+        // @ts-expect-error a must be Object.
         a[sortDnStr],
-        // @ts-ignore a must be Object.
+        // @ts-expect-error a must be Object.
         b[sortDnStr],
         direction
       );

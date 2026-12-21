@@ -7,7 +7,7 @@ import {
 import { retargetOperation } from "./retarget-operation";
 
 export function $retarget<T>(): BoundRetarget<T> {
-  // @ts-ignore surpress for typing.
+  // @ts-expect-error surpress for typing.
   return retargetOperation;
 }
 

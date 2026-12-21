@@ -39,28 +39,28 @@ export function mergeNormalizedUpdateOperations(
   operations.forEach((operation) => {
     Object.entries(operation).forEach(([k, v]) => {
       if (!(k in ret)) {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = Object.assign({}, v);
       } else if (k === "$push" || k === "$addToSet") {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = mergeArrayOperand(ret[k], v);
       } else if (k === "$inc") {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = mergeIncOperand(ret[k], v);
       } else if (k === "$min") {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = mergeMinOperand(ret[k], v);
       } else if (k === "$max") {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = mergeMaxOperand(ret[k], v);
       } else if (k === "$mul") {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = mergeMulOperand(ret[k], v);
       } else if (k === "$pull") {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = mergePullOperand(ret[k], v);
       } else {
-        // @ts-ignore
+        // @ts-expect-error the operand type depends on the operator.
         ret[k] = overwriteOperand(ret[k], v);
       }
     });
@@ -92,7 +92,7 @@ function mergeMinOperand<OP extends "$min">(
 
   Object.entries(operand2).forEach(([k, v]) => {
     if (k in ret) {
-      // @ts-ignore
+      // @ts-expect-error the operand type depends on the operator.
       ret[k] = Math.min(ret[k], v);
     } else {
       ret[k] = v;
@@ -109,7 +109,7 @@ function mergeMaxOperand<OP extends "$max">(
 
   Object.entries(operand2).forEach(([k, v]) => {
     if (k in ret) {
-      // @ts-ignore
+      // @ts-expect-error the operand type depends on the operator.
       ret[k] = Math.max(ret[k], v);
     } else {
       ret[k] = v;

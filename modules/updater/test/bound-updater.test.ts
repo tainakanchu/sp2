@@ -224,7 +224,7 @@ describe("$update() can immutably update objects using", () => {
       const operation = $currentDate($docPath("physical", "measuredAt"), true);
 
       const updatedObject = $update(obj, operation);
-      // @ts-ignore
+      // @ts-expect-error the result type is Object.
       const measuredAt = updatedObject.physical.measuredAt;
       assert.deepStrictEqual(updatedObject, {
         physical: { height: 168.3, measuredAt: measuredAt },

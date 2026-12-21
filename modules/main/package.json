@@ -27,6 +27,8 @@
   "scripts": {
     "build": "tsc --declaration",
     "clean": "rimraf $(cat ../../.temporary-files)",
+    "lint": "oxlint index.ts",
+    "lint:fix": "oxlint --fix index.ts",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {

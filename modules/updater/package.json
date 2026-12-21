@@ -16,7 +16,8 @@
   "scripts": {
     "build": "tsc --declaration",
     "clean": "rimraf $(cat ../../.temporary-files)",
-    "lint": "eslint 'src/**/*.ts' 'test/**/*.ts' --fix",
+    "lint": "oxlint src test",
+    "lint:fix": "oxlint --fix src test",
     "test": "mocha --require ts-node/register 'test/**/*.test.ts' --color always",
     "type-check": "tsc --noEmit && tsc -p tsconfig.test.json",
     "watch": "tsc --declaration --watch"

@@ -48,14 +48,14 @@ function visitOp<OP extends UpdateOperator>(
   if (generalVisitor != null) {
     ret = Object.assign(
       ret,
-      // @ts-ignore ret[operator] must exists as it was copied from updateOperatino.
+      // @ts-expect-error ret[operator] must exists as it was copied from updateOperatino.
       objectWith(operator, generalVisitor(ret[operator], operator))
     );
   }
   const specificVisitor: UpdateOperationVisitor[OP] = visitor[operator];
   if (specificVisitor != null) {
     const operand: GeneralRegularUpdateOperation[OP] = ret[operator];
-    // @ts-ignore specificVisitor must be a compatible function.
+    // @ts-expect-error specificVisitor must be a compatible function.
     ret = Object.assign(ret, objectWith(operator, specificVisitor(operand)));
   }
   return ret;

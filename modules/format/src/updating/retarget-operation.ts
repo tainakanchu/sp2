@@ -33,7 +33,6 @@ export function retargetOperation(
   const newOperation: GeneralRegularUpdateOperation = {};
 
   Object.entries(operation).forEach(
-    // @ts-ignore operator is UpdateOperator
     <OP extends UpdateOperator>([operator, operand]: [
       OP,
       UpdateOperand<OP>

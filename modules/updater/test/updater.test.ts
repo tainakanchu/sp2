@@ -581,7 +581,7 @@ describe("update() can immutably update objects using", () => {
         $currentDate: { "physical.measuredAt": { $type: "timestamp" } },
       };
       const updatedObject = update(obj, operation);
-      // @ts-ignore
+      // @ts-expect-error the result type is Object.
       const measuredAt = updatedObject.physical.measuredAt;
       assert.deepStrictEqual(updatedObject, {
         physical: {
@@ -599,7 +599,7 @@ describe("update() can immutably update objects using", () => {
       const operation = $currentDate($docPath("physical", "measuredAt"), true);
 
       const updatedObject = update(obj, operation);
-      // @ts-ignore
+      // @ts-expect-error the result type is Object.
       const measuredAt = updatedObject.physical.measuredAt;
       assert.deepStrictEqual(updatedObject, {
         physical: { height: 168.3, measuredAt: measuredAt },
@@ -801,7 +801,7 @@ describe("update() can immutably update objects using", () => {
       const operation = {
         $restore: { author: NonRestorablePerson },
       };
-      // @ts-ignore NonRestorable
+      // @ts-expect-error NonRestorable
       const updatedBook = update(book, operation);
       assert.notDeepStrictEqual(updatedBook, {
         name: "phenyl sp2",
@@ -836,7 +836,6 @@ describe("update() can immutably update objects using", () => {
         $set: { "name.first": "John" },
         $restore: { author: "" },
       };
-      // @ts-ignore NonRestorable
       const updatedBook = update(book, operation);
       assert.notDeepStrictEqual(updatedBook, {
         name: "phenyl sp2",

@@ -26,7 +26,7 @@ export function normalizeUpdateOperation(
       $push: normalizePushOperand(operation.$push),
     });
   }
-  // @ts-ignore compatible with RegularUpdateOperation.
+  // @ts-expect-error compatible with RegularUpdateOperation.
   return operation;
 }
 
