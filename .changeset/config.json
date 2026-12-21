@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "master",
+  "changedFilePatterns": ["src/**"],
+  "access": "public",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "@phenylene/sp2",
+      "@phenylene/sp2-format",
+      "@phenylene/sp2-retriever",
+      "@phenylene/sp2-updater"
+    ]
+  ],
+  "linked": [],
+  "ignore": [],
+  "updateInternalDependencies": "patch",
+  "privatePackages": { "version": false, "tag": false }
+}
