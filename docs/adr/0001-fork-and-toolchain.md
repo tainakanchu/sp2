@@ -50,6 +50,8 @@ The differential check `test/differential/differential.mjs` (`pnpm check:differe
 
 Template literals now use native string conversion instead of `+`; the interpolated values are strings and numbers, for which both are the same.
 
+One difference is accepted: arrow functions are no longer compiled to ordinary functions. `update`, `updateProp` and the creators returned by `$op()` and `$bind()` have no `prototype` property, and `new update()` throws a TypeError, where 1.6.4 constructed an object. Nothing calls them with `new`, so they are left as they are; the changeset for Node.js 20 / ES2022 says so. (The differential check does not compare functions' `prototype` properties.)
+
 ### ES modules and CommonJS (phenylene's ADR-0018)
 
 - `scripts/build-package.mjs` runs `tsc` twice: CommonJS into `lib/` (`main`, `types`, the `require` condition) and ES modules into `lib/esm/` (`module`, the `import` condition) with a `{"type":"module"}` package.json. Relative imports carry `.js`.
