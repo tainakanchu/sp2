@@ -1,0 +1,27 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "vitest.shared.mts",
+    ".oxlintrc.json"
+  ],
+  "tasks": {
+    "build": {
+      "outputs": ["./lib/**"],
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["build"]
+    },
+    "lint": {},
+    "clean": {
+      "cache": false
+    },
+    "type-check": {
+      "dependsOn": ["^build"]
+    },
+    "lint:fix": {
+      "cache": false
+    }
+  }
+}
